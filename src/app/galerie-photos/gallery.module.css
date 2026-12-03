@@ -1,0 +1,623 @@
+.galleryPage {
+  --gallery-ink: #18232b;
+  --gallery-blue: #123f70;
+  --gallery-bright: #1d78bd;
+  --gallery-paper: #fbfaf7;
+  --gallery-muted: #63717c;
+  color: var(--gallery-ink);
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(29 120 189 / 8%), transparent 34rem),
+    var(--gallery-paper);
+  font-family: "Kinshima Light", Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.galleryPage *,
+.galleryPage *::before,
+.galleryPage *::after {
+  box-sizing: border-box;
+}
+
+.galleryPage button,
+.galleryPage input {
+  font: inherit;
+}
+
+.galleryPage button,
+.galleryPage a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.galleryPage :where(a, button, input):focus-visible {
+  outline: 3px solid #1d78bd;
+  outline-offset: 4px;
+}
+
+.lockScreen {
+  display: grid;
+  min-block-size: calc(100dvh - 447px);
+  place-items: center;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  background:
+    linear-gradient(135deg, rgb(18 63 112 / 96%), rgb(15 43 69 / 97%)),
+    var(--gallery-blue);
+}
+
+.lockCard {
+  inline-size: min(100%, 29rem);
+  padding: clamp(2rem, 6vw, 3.5rem);
+  border: 1px solid rgb(255 255 255 / 62%);
+  border-radius: 1.4rem;
+  background: rgb(251 250 247 / 97%);
+  box-shadow: 0 1.5rem 5rem rgb(4 22 39 / 25%);
+  text-align: center;
+}
+
+.lockMark {
+  display: grid;
+  inline-size: 3.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  margin: 0 auto 1.5rem;
+  border: 1px solid rgb(18 63 112 / 16%);
+  border-radius: 50%;
+  color: var(--gallery-blue);
+  background: #edf4f9;
+}
+
+.lockMark svg,
+.visibilityButton svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--gallery-bright);
+  font-family: "Kinshima Display", Georgia, serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.lockCard h1,
+.intro h1,
+.editionsHeading h2 {
+  margin: 0;
+  color: var(--gallery-blue);
+  font-family: "Kinshima Display", Georgia, serif;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.lockCard h1 {
+  margin-block-start: 0.55rem;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  line-height: 1.14;
+}
+
+.lockIntro {
+  margin: 1rem 0 1.75rem;
+  color: var(--gallery-muted);
+  font-size: 0.98rem;
+  text-wrap: pretty;
+}
+
+.passwordForm {
+  display: grid;
+  gap: 0.65rem;
+  text-align: start;
+}
+
+.passwordForm label {
+  color: var(--gallery-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.passwordField {
+  position: relative;
+}
+
+.passwordField input {
+  inline-size: 100%;
+  min-block-size: 3.25rem;
+  padding: 0.75rem 3.3rem 0.75rem 1rem;
+  border: 1px solid #c9d1d8;
+  border-radius: 0.7rem;
+  color: var(--gallery-ink);
+  background: #fff;
+  font-size: max(1rem, 1em);
+}
+
+.passwordField input::placeholder {
+  color: #78838b;
+}
+
+.passwordField input[aria-invalid="true"] {
+  border-color: #b94a53;
+}
+
+.visibilityButton {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0.35rem;
+  display: grid;
+  inline-size: 2.75rem;
+  place-items: center;
+  border: 0;
+  border-radius: 0.55rem;
+  color: #586976;
+  background: transparent;
+  cursor: pointer;
+}
+
+.visibilityButton:hover {
+  color: var(--gallery-blue);
+  background: #f0f4f7;
+}
+
+.passwordHint,
+.passwordError,
+.storageNotice {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.passwordHint {
+  color: var(--gallery-muted);
+}
+
+.passwordError {
+  padding-inline-start: 0.15rem;
+  color: #9c333b;
+  animation: shake 280ms ease-in-out;
+}
+
+.storageNotice {
+  margin-block-start: 1rem;
+  color: #765a19;
+  text-align: center;
+}
+
+.unlockButton {
+  display: flex;
+  min-block-size: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block-start: 0.55rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0.7rem;
+  color: #fff;
+  background: linear-gradient(110deg, var(--gallery-blue), var(--gallery-bright));
+  box-shadow: 0 0.55rem 1.4rem rgb(18 63 112 / 18%);
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.unlockButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.8rem 1.7rem rgb(18 63 112 / 24%);
+}
+
+.lockFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 1.8rem 0 0;
+  color: #73808a;
+  font-size: 0.78rem;
+}
+
+.lockFooter span {
+  inline-size: 0.38rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #8ebfe2;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.galleryShell {
+  inline-size: calc(100% - 3rem);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-block-end: clamp(4rem, 9vw, 7rem);
+}
+
+.intro {
+  display: flex;
+  inline-size: 100%;
+  flex-direction: column;
+  align-items: center;
+  max-inline-size: 52rem;
+  margin: clamp(4rem, 10vw, 7.25rem) auto clamp(3.5rem, 8vw, 6rem);
+  text-align: center;
+}
+
+.intro h1 {
+  inline-size: 100%;
+  max-inline-size: 48rem;
+  margin: 0.8rem auto 1rem;
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+
+.introText {
+  inline-size: 100%;
+  max-inline-size: 39rem;
+  margin: 0 auto;
+  color: #52616c;
+  font-size: clamp(1rem, 1.4vw, 1.14rem);
+  text-wrap: pretty;
+}
+
+.photoCredit {
+  inline-size: 100%;
+  margin: 1.5rem 0 0;
+  color: #75818a;
+  font-size: 0.86rem;
+}
+
+.photoCredit a {
+  color: var(--gallery-blue);
+  font-weight: 600;
+  text-decoration-color: rgb(18 63 112 / 35%);
+  text-underline-offset: 0.2em;
+}
+
+.externalMark {
+  display: inline-block;
+  margin-inline-start: 0.25rem;
+  color: var(--gallery-bright);
+}
+
+.editionsSection {
+  max-inline-size: 58rem;
+  margin-inline: auto;
+}
+
+.editionsHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-block-end: 1.25rem;
+}
+
+.editionsHeading h2 {
+  margin-block-start: 0.4rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.15;
+}
+
+.toggleAllButton {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgb(18 63 112 / 20%);
+  border-radius: 0.6rem;
+  color: var(--gallery-blue);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.toggleAllButton:hover {
+  background: #eef4f8;
+}
+
+.toggleAllButton svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  transform: rotate(0);
+  transition: transform 180ms ease;
+}
+
+.editionList {
+  border-block-start: 1px solid rgb(18 63 112 / 17%);
+}
+
+.edition {
+  border-block-end: 1px solid rgb(18 63 112 / 17%);
+}
+
+.editionHeading {
+  margin: 0;
+}
+
+.editionTrigger {
+  display: grid;
+  inline-size: 100%;
+  min-block-size: 6rem;
+  grid-template-columns: 2.5rem minmax(5rem, auto) 1fr 2.5rem;
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 1.5rem);
+  padding: 1rem 0.25rem;
+  border: 0;
+  color: var(--gallery-ink);
+  background: transparent;
+  cursor: pointer;
+  text-align: start;
+}
+
+.editionNumber {
+  color: #91a1ad;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+
+.editionYear {
+  color: var(--gallery-blue);
+  font-family: "Kinshima Display", Georgia, serif;
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  line-height: 1;
+}
+
+.editionBadge {
+  justify-self: start;
+  padding: 0.34rem 0.7rem;
+  border: 1px solid rgb(29 120 189 / 20%);
+  border-radius: 2rem;
+  color: #255a7e;
+  background: #edf5fa;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.comingSoonBadge {
+  border-color: #e8dfcb;
+  color: #79653a;
+  background: #f5f1e7;
+}
+
+.chevron {
+  display: grid;
+  inline-size: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(18 63 112 / 16%);
+  border-radius: 50%;
+  color: var(--gallery-blue);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.chevron svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.editionOpen .chevron {
+  transform: rotate(180deg);
+  background: #edf4f9;
+}
+
+.editionPanel {
+  padding: 0.1rem 0 2rem;
+  animation: panel-in 220ms ease both;
+}
+
+.driveInstructions {
+  margin: 0 0 1rem;
+  color: var(--gallery-muted);
+  font-size: 0.9rem;
+  text-wrap: pretty;
+}
+
+.folderViewHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-block-end: 1rem;
+}
+
+.folderBackButton {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgb(18 63 112 / 20%);
+  border-radius: 0.6rem;
+  color: var(--gallery-blue);
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.folderBackButton:hover,
+.folderButton:hover {
+  background: #eef4f8;
+}
+
+.folderTitle {
+  margin: 0;
+  color: var(--gallery-blue);
+  font-family: "Kinshima Display", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+}
+
+.folderList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.85rem;
+}
+
+.folderButton {
+  display: flex;
+  min-block-size: 4.5rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #d5dee4;
+  border-radius: 0.75rem;
+  color: var(--gallery-blue);
+  background: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  text-align: start;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.folderButton:hover {
+  border-color: rgb(29 120 189 / 45%);
+}
+
+.folderButton svg {
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.folderArrow {
+  margin-inline-start: auto;
+  color: var(--gallery-bright);
+}
+
+.driveEmbed {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(32rem, 72dvh, 52rem);
+  min-block-size: 26rem;
+  margin-inline: auto;
+  border: 1px solid #d5dee4;
+  border-radius: 0.85rem;
+  background: #fff;
+  box-shadow: 0 0.55rem 1.5rem rgb(18 63 112 / 10%);
+}
+
+.waitingMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1.25rem 1.1rem;
+  border: 1px solid #e8dfcb;
+  border-radius: 0.8rem;
+  color: #665a40;
+  background: #f7f4ec;
+}
+
+.waitingMessage p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.waitingDot {
+  flex: 0 0 auto;
+  inline-size: 0.55rem;
+  aspect-ratio: 1;
+  margin-block-start: 0.5rem;
+  border-radius: 50%;
+  background: #c9a95e;
+  box-shadow: 0 0 0 0.25rem rgb(201 169 94 / 16%);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.3rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-0.25rem);
+  }
+  75% {
+    transform: translateX(0.25rem);
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .lockScreen {
+    min-block-size: calc(100dvh - 376px);
+  }
+
+  .galleryShell {
+    inline-size: calc(100% - 2rem);
+  }
+
+  .editionTrigger {
+    min-block-size: 5.5rem;
+    grid-template-columns: 1.5rem minmax(4.5rem, auto) 1fr 2.25rem;
+    gap: 0.55rem;
+  }
+
+  .editionNumber {
+    font-size: 0.67rem;
+  }
+
+  .editionBadge {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.68rem;
+    white-space: normal;
+  }
+
+  .chevron {
+    inline-size: 2.25rem;
+  }
+
+  .driveEmbed {
+    block-size: clamp(30rem, 75dvh, 42rem);
+  }
+}
+
+@media (max-width: 26rem) {
+  .editionsHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .toggleAllButton {
+    min-block-size: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galleryPage *,
+  .galleryPage *::before,
+  .galleryPage *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -13,8 +13,7 @@
   object-fit: cover;
 }
 
-/* Shared display-image treatment for wide heroes and intentional separators.
-   The image is a real moving layer, rather than only a fixed background. */
+/* Shared fixed-window treatment for wide heroes and intentional separators. */
 .kinshima-page .kp-display-background {
   background-attachment: scroll;
   background-color: #203142;
@@ -25,18 +24,16 @@
 }
 
 @media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .kinshima-page .kp-display-background > img {
-    /* The global image reveal also targets .kp-picture. Cancel it here so
-       the inline transform below always remains the active parallax layer. */
-    animation: none !important;
-    transition: none;
-    will-change: transform;
+  .kinshima-page .kp-display-background {
+    background-attachment: fixed;
   }
 
-  /* This class is added only on the League page. It makes the amount of
-     travel explicit instead of relying on a browser's timeline support. */
-  .kinshima-page .kp-display-background.is-parallax-fallback > img {
-    transform: translate3d(0, var(--kp-parallax-y, 0px), 0) scale(1.24);
+  .kinshima-page .kp-display-background > img {
+    /* Keep the fallback image accessible while revealing the fixed background. */
+    animation: none !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
   }
 }
 
@@ -134,6 +131,10 @@
 
 .kinshima-page .kp-projects-hero-image img {
   object-position: center 45%;
+}
+
+.kinshima-page .kp-display-background.kp-projects-hero-image {
+  background-position: center 45%;
 }
 
 .kinshima-page .kp-project-hero-logos {

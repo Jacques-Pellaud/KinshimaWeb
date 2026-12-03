@@ -33,13 +33,12 @@ function Picture({
   display?: boolean;
 }) {
   const image = imageSet(route)[index];
-  const hasDisplayTreatment = display && route === "/la-ligue-kinshima";
   if (!image) return null;
 
   return (
     <div
-      className={`kp-picture ${className}${hasDisplayTreatment ? " kp-display-background" : ""}`}
-      style={hasDisplayTreatment ? { "--kp-display-image": `url("${assetUrl(image.src)}")` } as CSSProperties : undefined}
+      className={`kp-picture ${className}${display ? " kp-display-background" : ""}`}
+      style={display ? { "--kp-display-image": `url("${assetUrl(image.src)}")` } as CSSProperties : undefined}
     >
       <KinshimaImage
         alt={decorative ? "" : image.alt}
@@ -108,7 +107,7 @@ function ProjectOverview({ route }: { route: string }) {
   return (
     <div className="kp-projects-page">
       <section className="kp-projects-hero">
-        <Picture route={route} index={4} className="kp-projects-hero-image" priority />
+        <Picture route={route} index={4} className="kp-projects-hero-image" priority display />
         <div className="kp-project-hero-logos">
           {[5, 6, 7].map((index) => <Picture key={index} route={route} index={index} className="kp-project-logo" decorative />)}
         </div>
@@ -132,7 +131,7 @@ function ProjectOverview({ route }: { route: string }) {
         ))}
       </section>
 
-      <Picture route={route} index={11} className="kp-project-team-banner" decorative />
+      <Picture route={route} index={11} className="kp-project-team-banner" decorative display />
       <section className="kp-team-section">
         <SectionTitle>Notre équipe</SectionTitle>
         <div className="kp-team-grid">
@@ -154,7 +153,7 @@ function ProjectOverview({ route }: { route: string }) {
         </blockquote>
         <Picture route={route} index={18} className="kp-quote-side-photo" decorative />
       </section>
-      <Picture route={route} index={19} className="kp-project-bio-banner" decorative />
+      <Picture route={route} index={19} className="kp-project-bio-banner" decorative display />
 
       <section className="kp-bio-list">
         {[
@@ -213,7 +212,7 @@ function NarrativePage({ route }: { route: string }) {
   return (
     <div className="kp-narrative-page">
       <section className="kp-narrative-hero">
-        <Picture route={route} index={4} className="kp-narrative-hero-image" priority />
+        <Picture route={route} index={4} className="kp-narrative-hero-image" priority display />
         <div><h1>Kinshima<br />&amp;<br />Les Arts Martiaux Narratifs</h1></div>
       </section>
       <section className="kp-narrative-callout">
@@ -249,9 +248,9 @@ function NarrativePage({ route }: { route: string }) {
         <div className="kp-pillar-icons">{amnPillars.map(([title, caption], index) => <article key={title}><Picture route={route} index={12 + index} className="kp-pillar-icon" decorative /><span>0{index + 1}.</span><h3>{title}</h3><p>{caption}</p></article>)}</div>
         <div className="kp-pillar-details">{amnPillars.map(([title], index) => <article className={`kp-pillar-detail${index % 2 ? " reverse" : ""}`} key={title}><Picture route={route} index={pillarPhotoIndices[index]} className="kp-pillar-photo" /><div><Picture route={route} index={pillarIconIndices[index]} className="kp-pillar-detail-icon" decorative /><p className="kp-eyebrow">0{index + 1}.</p><h3>{title}</h3><p>{details[index]}</p></div></article>)}</div>
       </section>
-      <Picture route={route} index={28} className="kp-full-banner" decorative />
+      <Picture route={route} index={28} className="kp-full-banner" decorative display />
       <section className="kp-confidence-section"><SectionTitle>3 confiances développées par les AMN</SectionTitle><div>{confidences.map(([title, body, image]) => <article key={title}><Picture route={route} index={image} className="kp-confidence-bg" decorative /><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></section>
-      <Picture route={route} index={32} className="kp-amn-transition-banner" decorative />
+      <Picture route={route} index={32} className="kp-amn-transition-banner" decorative display />
       <section className="kp-enthusiasm"><Picture route={route} index={33} className="kp-enthusiasm-image" decorative /><div><h2>L&apos;enthousiasme pour la vie</h2><p>Par les Arts Martiaux Narratifs, nous souhaitons enflammer une génération de jeunes guerriers enthousiastes, valeureux et confiants dans l&apos;avenir !</p></div></section>
     </div>
   );
@@ -282,7 +281,7 @@ function ClanLanding({ route }: { route: string }) {
   return (
     <div className="kp-clans-page">
       <section className="kp-clans-hero">
-        <Picture route={route} index={4} className="kp-clans-hero-image" priority />
+        <Picture route={route} index={4} className="kp-clans-hero-image" priority display />
         <Picture route={route} index={5} className="kp-clans-crest" decorative />
         <div><h1>Les clans de la Ligue Kinshima</h1><p>Les 5 clans de la Ligue Kinshima représentent différentes Voies, chacune incarnant un aspect unique de la maîtrise des arts martiaux et de leurs valeurs.</p><p>La Ligue Kinshima réunit ces clans pour garantir l&apos;équilibre et l&apos;harmonie sur la Voie, permettant à chaque guerrier d&apos;apprendre les uns des autres et de s&apos;élever.</p><Action href="#clan-list">Quel clan te correspond ?</Action></div>
       </section>
@@ -314,12 +313,12 @@ function ClanProfile({ route, page }: { route: string; page: ClanPage }) {
   return (
     <div className="kp-clan-profile">
       <section className="kp-profile-hero">
-        <Picture route={route} index={4} className="kp-profile-hero-photo" priority />
+        <Picture route={route} index={4} className="kp-profile-hero-photo" priority display />
         {sekLanLayout ? <Picture route={route} index={5} className="kp-profile-person" decorative /> : null}
         <div className="kp-profile-title"><h1>{page.title}</h1><p>{page.motto}</p><p>{page.translation}</p></div>
         <Picture route={route} index={crestIndex} className="kp-profile-crest" decorative />
       </section>
-      <Picture route={route} index={bannerIndex} className="kp-profile-banner" decorative />
+      <Picture route={route} index={bannerIndex} className="kp-profile-banner" decorative display />
       <section className="kp-clan-quote"><Picture route={route} index={quoteImageIndex} className="kp-clan-quote-image" decorative /><blockquote><p>« {page.quote} »</p><cite>— {page.quoteBy}</cite></blockquote></section>
       <section className="kp-clan-story"><Picture route={route} index={storyBackgroundIndex} className="kp-clan-story-bg" decorative /><p>{page.story[0]}</p><p>{page.story[1]}</p></section>
       <section className="kp-clan-leaders"><SectionTitle>{page.leaderTitle}</SectionTitle><div className="kp-leader-grid">{page.leaders.map((leader, index) => <article key={leader.name}><Picture route={route} index={leaderIndices[index] ?? leaderIndices[0] ?? 9} className="kp-leader-photo" /><div><h3>{leader.name}</h3><p>{leader.epithet}</p><small>{leader.years}</small></div></article>)}</div></section>
@@ -428,12 +427,12 @@ function MedallionPage({ route }: { route: string }) {
     "Lors de la Cérémonie des Médaillons, le guerrier Kinyobi reçoit son médaillon ainsi qu’un « nom de guerrier Kinshima » symbolisant les valeurs qu’il a su incarner par son entraînement et son engagement.",
     "Les guerriers aux médaillons sont l’avant-garde de la Ligue, des modèles pour chaque jeune participant et Kinyobi. Ils rejoignent également un des trois Ordres et deviennent un successeur potentiel au chef de leur clan.",
   ];
-  return <div className="kp-medallion-page"><section className="kp-medallion-hero"><Picture route={route} index={4} className="kp-medallion-hero-image" priority /><Picture route={route} index={5} className="kp-medallion-mark" decorative /><h1>Les Guerriers au Médaillon</h1></section><section className="kp-medallion-intro">{introCards.map((text, index) => <article key={text}><Picture route={route} index={6 + index} className="kp-medallion-intro-image" /><p>{text}</p></article>)}</section><section className="kp-medallion-group kp-medallion-masters"><SectionTitle>Les Maîtres</SectionTitle><div>{masters.map(([name, title, body], index) => <article key={name}><Picture route={route} index={9 + index} className="kp-medallion-person" /><h3>{name}</h3><p>{title}</p><small>{body}</small></article>)}</div></section><section className="kp-medallion-group kp-medallion-elders"><SectionTitle>Les Doyens</SectionTitle><div>{elders.map((name, index) => <article key={name}><Picture route={route} index={12 + index} className="kp-medallion-person" /><h3>{name.split(" — ")[0]}</h3><p>{name.split(" — ")[1]}</p><small>Fondateur et premier chef de clan</small></article>)}</div></section><section className="kp-medallion-warriors"><SectionTitle>Les Guerriers</SectionTitle><div>{warriors.map((name, index) => { const [warriorName, warriorTitle] = name.split(" — "); return <article key={name}><Picture route={route} index={17 + index} className="kp-warrior-photo" /><p><strong>{warriorName}</strong><br /><span>{warriorTitle}</span></p></article>; })}</div></section></div>;
+  return <div className="kp-medallion-page"><section className="kp-medallion-hero"><Picture route={route} index={4} className="kp-medallion-hero-image" priority display /><Picture route={route} index={5} className="kp-medallion-mark" decorative /><h1>Les Guerriers au Médaillon</h1></section><section className="kp-medallion-intro">{introCards.map((text, index) => <article key={text}><Picture route={route} index={6 + index} className="kp-medallion-intro-image" /><p>{text}</p></article>)}</section><section className="kp-medallion-group kp-medallion-masters"><SectionTitle>Les Maîtres</SectionTitle><div>{masters.map(([name, title, body], index) => <article key={name}><Picture route={route} index={9 + index} className="kp-medallion-person" /><h3>{name}</h3><p>{title}</p><small>{body}</small></article>)}</div></section><section className="kp-medallion-group kp-medallion-elders"><SectionTitle>Les Doyens</SectionTitle><div>{elders.map((name, index) => <article key={name}><Picture route={route} index={12 + index} className="kp-medallion-person" /><h3>{name.split(" — ")[0]}</h3><p>{name.split(" — ")[1]}</p><small>Fondateur et premier chef de clan</small></article>)}</div></section><section className="kp-medallion-warriors"><SectionTitle>Les Guerriers</SectionTitle><div>{warriors.map((name, index) => { const [warriorName, warriorTitle] = name.split(" — "); return <article key={name}><Picture route={route} index={17 + index} className="kp-warrior-photo" /><p><strong>{warriorName}</strong><br /><span>{warriorTitle}</span></p></article>; })}</div></section></div>;
 }
 
 function HeraldsPage({ route }: { route: string }) {
   const elders = ["Romain — Milles-Keiko — Premier Maître de Son-Enma", "Romane — Coeur-de-Gêmes — Première Baronne de Seklan", "Joscha — Paix-des-Cimes — Premier Yokozuna d'Arturok", "Julian — Cascade-Sauvage — Premier Mizukage d'O-Tsuyujin", "Sezer — Feu-du-Ciel — Premier Boss de Bragnir"];
-  return <div className="kp-heralds-page"><section className="kp-heralds-hero"><Picture route={route} index={4} className="kp-heralds-hero-image" priority /><Picture route={route} index={5} className="kp-heralds-mark" decorative /><div><h1>Les Hérauts<br />de la Ligue Kinshima</h1><p>Au fil des aventures de la Ligue, ceux qui n’étaient encore que de simples élèves combattants sont devenus des héros dignes des plus belles légendes. Aujourd’hui, ils encadrent les aventures des plus jeunes guerriers et les inspirent pour devenir les héros de demain.</p></div></section><section className="kp-herald-leaders">{[["Le Commandant", "Aestir Rêve-d’Eclat", "Dernier disciple d’Alfanos, Aestir fonda la Ligue en rassemblant les cinq futurs doyens. Il dirige aujourd’hui toutes les activités et missions de la Ligue Kinshima et en garantit la protection."], ["Le remplaçant du commandant", "Romain Mille-Keiko", "Membre fondateur de Kinshima et premier chef de clan Son Enma, Mille-Keikos est aujourd’hui le bras droit d’Aestir. Maître de l’Ordre des Seidrir, il rend possibles les épreuves et activités des clans."], ["Chef du Quartier Général", "Jacques Savoir-des-Abysses", "Ancien chef du clan O-Tsuyujin, il aide le commandant dans ses missions organisationnelles et dirige le renseignement de la Ligue."], ["Walaesir le Tengu", "Gardien de la Voie", "L’ombre du commandant distribue les quêtes aux guerriers de Kinshima. Lorsque l’un d’entre eux est prêt à s’élever, le Tengu lui transmet la volonté des étoiles et dévoile son destin."]].map(([role, name, body], index) => <article key={name}><Picture route={route} index={6 + index} className="kp-herald-leader-photo" /><div><p className="kp-eyebrow">{role}</p><h2>{name}</h2><p>{body}</p></div></article>)}</section><Picture route={route} index={10} className="kp-full-banner" decorative /><section className="kp-medallion-group kp-medallion-elders kp-herald-elders"><SectionTitle>Les Doyens</SectionTitle><div>{elders.map((elder, index) => <article key={elder}><Picture route={route} index={11 + index} className="kp-medallion-person" /><h3>{elder.split(" — ")[0]}</h3><p>{elder.split(" — ")[1]}</p><small>{elder.split(" — ")[2]}</small></article>)}</div><p>Avec le commandant Aestir, les doyens sont les fondateurs de Kinshima et ont été les premiers chefs des cinq clans. Aujourd’hui, ils conseillent le commandant et soutiennent les chefs de clan.</p></section><section className="kp-heralds-cta"><Picture route={route} index={16} className="kp-heralds-guild" decorative /><div><h2>La Guilde des Kinshissas</h2><p>Il n’y a pas de grandes batailles sans cuisines bouillonnantes, infirmières de choc, maîtres forgerons et bâtisseurs. Les Kinshissas sont les rouages cachés qui permettent à la Ligue de fonctionner.</p></div></section></div>;
+  return <div className="kp-heralds-page"><section className="kp-heralds-hero"><Picture route={route} index={4} className="kp-heralds-hero-image" priority display /><Picture route={route} index={5} className="kp-heralds-mark" decorative /><div><h1>Les Hérauts<br />de la Ligue Kinshima</h1><p>Au fil des aventures de la Ligue, ceux qui n’étaient encore que de simples élèves combattants sont devenus des héros dignes des plus belles légendes. Aujourd’hui, ils encadrent les aventures des plus jeunes guerriers et les inspirent pour devenir les héros de demain.</p></div></section><section className="kp-herald-leaders">{[["Le Commandant", "Aestir Rêve-d’Eclat", "Dernier disciple d’Alfanos, Aestir fonda la Ligue en rassemblant les cinq futurs doyens. Il dirige aujourd’hui toutes les activités et missions de la Ligue Kinshima et en garantit la protection."], ["Le remplaçant du commandant", "Romain Mille-Keiko", "Membre fondateur de Kinshima et premier chef de clan Son Enma, Mille-Keikos est aujourd’hui le bras droit d’Aestir. Maître de l’Ordre des Seidrir, il rend possibles les épreuves et activités des clans."], ["Chef du Quartier Général", "Jacques Savoir-des-Abysses", "Ancien chef du clan O-Tsuyujin, il aide le commandant dans ses missions organisationnelles et dirige le renseignement de la Ligue."], ["Walaesir le Tengu", "Gardien de la Voie", "L’ombre du commandant distribue les quêtes aux guerriers de Kinshima. Lorsque l’un d’entre eux est prêt à s’élever, le Tengu lui transmet la volonté des étoiles et dévoile son destin."]].map(([role, name, body], index) => <article key={name}><Picture route={route} index={6 + index} className="kp-herald-leader-photo" /><div><p className="kp-eyebrow">{role}</p><h2>{name}</h2><p>{body}</p></div></article>)}</section><Picture route={route} index={10} className="kp-full-banner" decorative display /><section className="kp-medallion-group kp-medallion-elders kp-herald-elders"><SectionTitle>Les Doyens</SectionTitle><div>{elders.map((elder, index) => <article key={elder}><Picture route={route} index={11 + index} className="kp-medallion-person" /><h3>{elder.split(" — ")[0]}</h3><p>{elder.split(" — ")[1]}</p><small>{elder.split(" — ")[2]}</small></article>)}</div><p>Avec le commandant Aestir, les doyens sont les fondateurs de Kinshima et ont été les premiers chefs de clan. Aujourd’hui, ils conseillent le commandant et soutiennent les chefs de clan.</p></section><section className="kp-heralds-cta"><Picture route={route} index={16} className="kp-heralds-guild" decorative /><div><h2>La Guilde des Kinshissas</h2><p>Il n’y a pas de grandes batailles sans cuisines bouillonnantes, infirmières de choc, maîtres forgerons et bâtisseurs. Les Kinshissas sont les rouages cachés qui permettent à la Ligue de fonctionner.</p></div></section></div>;
 }
 
 function IndrazPage({ route }: { route: string }) {
@@ -446,77 +445,20 @@ function IndrazPage({ route }: { route: string }) {
     ["Les cinq nations martiales", "Les nations d'Indraz portent chacune une tradition, une philosophie et un art de combattre. Leurs guerriers perpétuent l'équilibre du monde et transmettent leur savoir aux nouvelles générations."],
   ];
   const imageIndices = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
-  return <div className="kp-indraz-page"><section className="kp-indraz-hero"><Picture route={route} index={4} className="kp-indraz-hero-image" priority /><div><h1>Le monde d&apos;Indraz</h1><p>Un monde pour inspirer le nôtre</p></div></section><section className="kp-indraz-story">{sections.map(([title, body], index) => <article className={`kp-indraz-row${index % 2 ? " reverse" : ""}`} key={title}><Picture route={route} index={imageIndices[index]} className="kp-indraz-image" /><div><h2>{title}</h2><p>{body}</p></div></article>)}</section><section className="kp-indraz-gallery"><SectionTitle>Explorez l&apos;univers d&apos;Indraz</SectionTitle><Gallery route={route} indices={imageIndices.slice(6)} className="kp-masonry" /></section></div>;
+  return <div className="kp-indraz-page"><section className="kp-indraz-hero"><Picture route={route} index={4} className="kp-indraz-hero-image" priority display /><div><h1>Le monde d&apos;Indraz</h1><p>Un monde pour inspirer le nôtre</p></div></section><section className="kp-indraz-story">{sections.map(([title, body], index) => <article className={`kp-indraz-row${index % 2 ? " reverse" : ""}`} key={title}><Picture route={route} index={imageIndices[index]} className="kp-indraz-image" /><div><h2>{title}</h2><p>{body}</p></div></article>)}</section><section className="kp-indraz-gallery"><SectionTitle>Explorez l&apos;univers d&apos;Indraz</SectionTitle><Gallery route={route} indices={imageIndices.slice(6)} className="kp-masonry" /></section></div>;
 }
 
 function CompanyPage({ route }: { route: string }) {
   const gallery = imageSet(route).map((image, index) => ({ image, index })).filter(({ image, index }) => index >= 6 && image.width > 300 && image.height > 200).map(({ index }) => index);
-  return <div className="kp-company-page"><section className="kp-company-hero"><Picture route={route} index={4} className="kp-company-hero-image" priority /><Picture route={route} index={5} className="kp-company-mark" decorative /><div><h1>La compagnie Kinyobi</h1><p>Dédiés aux arts martiaux et au perfectionnement de leurs compétences. À travers des cours hebdomadaires, ils partagent techniques et savoir-faire, relèvent des défis et se mesurent dans des combats pour affûter leur talent.</p></div></section><section className="kp-company-values">{[["Progressez", 6], ["Partagez", 7], ["Excellez", 8]].map(([title, image]) => <article key={String(title)}><h2>{title}</h2><Picture route={route} index={Number(image)} className="kp-company-value-image" /></article>)}</section><section className="kp-company-story"><p>La Compagnie Kinyobi est bien plus qu’un groupe d&apos;arts martiaux : c’est une fraternité où l’exigence, la discipline et le dépassement de soi se partagent. Chaque combattant évolue aux côtés de ses compagnons, forgeant des liens profonds et incarnant l’exemple pour ceux qui suivront.</p><p>Ici, l’aventure est collective, mais le chemin de chaque guerrier est unique. Inspirés par la Voie, les membres de la Compagnie Kinyobi s’élèvent ensemble, portés par la camaraderie, la quête de perfection et les rêves d&apos;aventure.</p><Picture route={route} index={9} className="kp-company-story-image" decorative /><Picture route={route} index={10} className="kp-company-story-image" decorative /><h2>Êtes-vous prêt à rejoindre leurs rangs ?</h2><Action href="mailto:contact@kinshima.com">Devenir membre</Action></section><section className="kp-company-gallery"><SectionTitle>En images :</SectionTitle><Gallery route={route} indices={gallery} className="kp-masonry" /></section></div>;
+  return <div className="kp-company-page"><section className="kp-company-hero"><Picture route={route} index={4} className="kp-company-hero-image" priority display /><Picture route={route} index={5} className="kp-company-mark" decorative /><div><h1>La compagnie Kinyobi</h1><p>Dédiés aux arts martiaux et au perfectionnement de leurs compétences. À travers des cours hebdomadaires, ils partagent techniques et savoir-faire, relèvent des défis et se mesurent dans des combats pour affûter leur talent.</p></div></section><section className="kp-company-values">{[["Progressez", 6], ["Partagez", 7], ["Excellez", 8]].map(([title, image]) => <article key={String(title)}><h2>{title}</h2><Picture route={route} index={Number(image)} className="kp-company-value-image" /></article>)}</section><section className="kp-company-story"><p>La Compagnie Kinyobi est bien plus qu’un groupe d&apos;arts martiaux : c’est une fraternité où l’exigence, la discipline et le dépassement de soi se partagent. Chaque combattant évolue aux côtés de ses compagnons, forgeant des liens profonds et incarnant l’exemple pour ceux qui suivront.</p><p>Ici, l’aventure est collective, mais le chemin de chaque guerrier est unique. Inspirés par la Voie, les membres de la Compagnie Kinyobi s’élèvent ensemble, portés par la camaraderie, la quête de perfection et les rêves d&apos;aventure.</p><Picture route={route} index={9} className="kp-company-story-image" decorative /><Picture route={route} index={10} className="kp-company-story-image" decorative /><h2>Êtes-vous prêt à rejoindre leurs rangs ?</h2><Action href="mailto:contact@kinshima.com">Devenir membre</Action></section><section className="kp-company-gallery"><SectionTitle>En images :</SectionTitle><Gallery route={route} indices={gallery} className="kp-masonry" /></section></div>;
 }
 
 function HugenPage({ route }: { route: string }) {
   const gallery = imageSet(route).map((image, index) => ({ image, index })).filter(({ image, index }) => index >= 8 && image.width > 250 && image.height > 200).map(({ index }) => index);
-  return <div className="kp-hugen-page"><section className="kp-hugen-hero"><Picture route={route} index={4} className="kp-hugen-hero-image" priority /><Picture route={route} index={5} className="kp-hugen-card-art" decorative /></section><section className="kp-hugen-intro"><p>Le Hugen est le jeu de carte basé sur l’univers d’Indraz.</p><p>C’est un jeu stratégique dans lequel vous livrez des combats épiques !</p><p>Le nom du Hugen est lié au Yin Yang et signifie l’usage mutuel, une partie de Hugen ne peut exister que par la présence d’un binôme avec et contre qui jouer.</p></section><section className="kp-hugen-callout"><h1>Deviens un stratège<br />du champ de bataille !</h1><div>{[6, 7, 8].map((index) => <Picture key={index} route={route} index={index} className="kp-hugen-howto" decorative />)}</div></section><section className="kp-hugen-rules"><h2>Apprendre les règles</h2><a href={assetUrl("/sites/kinshima/subpages/hugen-regles.pdf")} download>Livret de règles officiel <span aria-hidden="true">↓</span></a></section><section className="kp-hugen-gallery"><SectionTitle>En images :</SectionTitle><Gallery route={route} indices={gallery} className="kp-masonry" /></section></div>;
+  return <div className="kp-hugen-page"><section className="kp-hugen-hero"><Picture route={route} index={4} className="kp-hugen-hero-image" priority display /><Picture route={route} index={5} className="kp-hugen-card-art" decorative /></section><section className="kp-hugen-intro"><p>Le Hugen est le jeu de carte basé sur l’univers d’Indraz.</p><p>C’est un jeu stratégique dans lequel vous livrez des combats épiques !</p><p>Le nom du Hugen est lié au Yin Yang et signifie l’usage mutuel, une partie de Hugen ne peut exister que par la présence d’un binôme avec et contre qui jouer.</p></section><section className="kp-hugen-callout"><h1>Deviens un stratège<br />du champ de bataille !</h1><div>{[6, 7, 8].map((index) => <Picture key={index} route={route} index={index} className="kp-hugen-howto" decorative />)}</div></section><section className="kp-hugen-rules"><h2>Apprendre les règles</h2><a href={assetUrl("/sites/kinshima/subpages/hugen-regles.pdf")} download>Livret de règles officiel <span aria-hidden="true">↓</span></a></section><section className="kp-hugen-gallery"><SectionTitle>En images :</SectionTitle><Gallery route={route} indices={gallery} className="kp-masonry" /></section></div>;
 }
 
 export function KinshimaSubpage({ route }: { route: string }) {
-  useEffect(() => {
-    if (route !== "/la-ligue-kinshima") return;
-
-    const canUseParallax = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
-    if (!canUseParallax) return;
-
-    const displays = [...document.querySelectorAll<HTMLElement>(".kp-display-background")];
-    const activeDisplays = new Set<HTMLElement>();
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const viewportHeight = window.innerHeight;
-      activeDisplays.forEach((display) => {
-        const image = display.querySelector<HTMLImageElement>("img");
-        if (!image) return;
-
-        const rect = display.getBoundingClientRect();
-        const progress = Math.max(0, Math.min(1, (viewportHeight - rect.top) / (viewportHeight + rect.height)));
-        const offset = (0.5 - progress) * rect.height * 0.2;
-        display.style.setProperty("--kp-parallax-y", `${offset.toFixed(1)}px`);
-      });
-    };
-
-    const requestUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const display = entry.target as HTMLElement;
-        if (entry.isIntersecting) activeDisplays.add(display);
-        else activeDisplays.delete(display);
-      });
-      requestUpdate();
-    }, { rootMargin: "20% 0px" });
-
-    displays.forEach((display) => {
-      display.classList.add("is-parallax-fallback");
-      observer.observe(display);
-    });
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-    requestUpdate();
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
-      if (frame) window.cancelAnimationFrame(frame);
-      displays.forEach((display) => {
-        display.classList.remove("is-parallax-fallback");
-        display.style.removeProperty("--kp-parallax-y");
-      });
-    };
-  }, [route]);
-
   if (clanPages[route]) return <ClanProfile route={route} page={clanPages[route]} />;
   if (orderPages[route]) return <OrderProfile route={route} page={orderPages[route]} />;
 

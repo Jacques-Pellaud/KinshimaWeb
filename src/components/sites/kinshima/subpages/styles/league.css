@@ -1,0 +1,463 @@
+
+
+
+.kinshima-page .kp-league-page {
+  background: #fff;
+}
+
+
+.kinshima-page .kp-featured-clans article,
+.kinshima-page .kp-foundation-cards article,
+.kinshima-page .kp-order-cards article {
+  border-radius: 16px;
+}
+
+.kinshima-page .kp-foundation-cards article,
+.kinshima-page .kp-order-cards article {
+  background: #fff;
+  box-shadow: 0 12px 34px rgb(24 35 43 / 8%);
+  padding: 24px;
+}
+
+.kinshima-page .kp-foundation-cards h3,
+.kinshima-page .kp-order-cards h3 {
+  color: var(--kinshima-blue);
+}
+
+@media (max-width: 760px) {
+
+  
+  .kinshima-page .kp-foundation-cards article,
+  .kinshima-page .kp-order-cards article {
+    border-radius: 14px;
+  }
+}
+.kinshima-page .kp-league-hero {
+  background: #e1edf7;
+  height: 895px;
+  margin-bottom: 0;
+  position: relative;
+}
+
+.kinshima-page .kp-league-hero-photo {
+  height: 100%;
+}
+
+.kinshima-page .kp-league-wordmark {
+  background: radial-gradient(
+    ellipse at center,
+    rgb(255 255 255 / 24%) 0%,
+    rgb(255 255 255 / 18%) 48%,
+    rgb(255 255 255 / 8%) 68%,
+    transparent 82%
+  );
+  bottom: 130px;
+  height: 300px;
+  left: 50%;
+  padding: 18px 28px;
+  position: absolute;
+  transform: translateX(-50%);
+  width: min(680px, 58vw);
+  z-index: 2;
+}
+
+.kinshima-page .kp-league-wordmark img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-league-hero > p {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(7 28 57 / 78%) 25%,
+    rgb(7 28 57 / 92%) 100%
+  );
+  bottom: 0;
+  color: #fff;
+  font-size: 32px;
+  left: 0;
+  line-height: 1.25;
+  padding: 90px 8% 30px;
+  position: absolute;
+  text-align: center;
+  width: 100%;
+  z-index: 1;
+}
+
+.kinshima-page .kp-league-join {
+  height: 855px;
+  margin-bottom: 0;
+  position: relative;
+}
+
+.kinshima-page .kp-league-join-photo {
+  height: 100%;
+  overflow: hidden;
+}
+
+.kinshima-page .kp-league-join-photo img {
+  transition: none;
+  will-change: transform;
+}
+
+.kinshima-page .kp-league-join::after {
+  background: #0005;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.kinshima-page .kp-league-join .kp-action {
+  left: 50%;
+  position: absolute;
+  top: 15%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.kinshima-page .kp-league-intro {
+  height: 797px;
+  position: relative;
+}
+
+.kinshima-page .kp-league-intro-photo {
+  height: 100%;
+}
+
+.kinshima-page .kp-league-intro-photo::after {
+  background: linear-gradient(180deg, rgb(9 29 48 / 8%) 0%, rgb(9 29 48 / 12%) 38%, rgb(9 29 48 / 42%) 100%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.kinshima-page .kp-league-intro-wordmark {
+  height: 250px;
+  margin: -18px auto 0;
+  width: min(520px, 96%);
+}
+
+.kinshima-page .kp-league-intro-wordmark img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-league-intro > div:last-child {
+  backdrop-filter: blur(12px);
+  background: rgb(255 255 255 / 94%);
+  border: 1px solid rgb(255 255 255 / 78%);
+  border-radius: 22px;
+  box-shadow: 0 22px 55px rgb(9 29 48 / 18%);
+  left: 50%;
+  max-width: 860px;
+  padding: 24px 48px 28px;
+  position: absolute;
+  text-align: center;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 48px);
+  z-index: 3;
+}
+
+.kinshima-page .kp-league-intro h1 {
+  font-size: clamp(48px, 5.2vw, 76px);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.kinshima-page .kp-league-intro p {
+  font-size: 18px;
+  line-height: 1.45;
+  margin: 0 auto 7px;
+  max-width: 760px;
+}
+
+.kinshima-page .kp-league-intro .kp-action {
+  margin-top: 8px;
+}
+
+.kinshima-page .kp-league-transition-banner {
+  height: clamp(220px, 32.8vw, 468px);
+  width: 100%;
+}
+
+.kinshima-page .kp-league-transition-banner-wide {
+  height: clamp(270px, 43.6vw, 622px);
+  margin-top: 75px;
+}
+
+.kinshima-page .kp-league-transition-banner img {
+  object-position: center;
+}
+
+.kinshima-page .kp-league-page .kp-foundations {
+  padding-top: 20px;
+}
+
+.kinshima-page .kp-foundation-cards {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: auto;
+  max-width: 1330px;
+}
+
+.kinshima-page .kp-foundation-cards article {
+  align-content: start;
+  background: #d2e4f3;
+  display: grid;
+  gap: 16px;
+  grid-template-rows: 180px auto 1fr auto;
+  justify-items: center;
+  min-height: 440px;
+  padding: 26px 8%;
+}
+
+.kinshima-page .kp-foundation-mark {
+  height: 180px;
+  width: 230px;
+}
+
+.kinshima-page .kp-foundation-mark img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-foundation-cards h3 {
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.kinshima-page .kp-foundation-cards p {
+  font-size: 17px;
+  line-height: 1.35;
+  margin: 0;
+  max-width: 290px;
+}
+
+.kinshima-page .kp-foundation-cards .kp-action {
+  align-self: end;
+}
+
+.kinshima-page .kp-heroes-clans {
+  background: #e7f0f6;
+  padding: 62px 3% 72px;
+  text-align: center;
+}
+
+.kinshima-page .kp-featured-clans {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: auto;
+  max-width: 1380px;
+}
+
+.kinshima-page .kp-featured-clans article {
+  background: #dceaf3;
+  border: 1px solid rgb(24 35 43 / 10%);
+  color: var(--kinshima-ink);
+  display: grid;
+  grid-template-rows: 54px minmax(320px, 1fr) 116px;
+  min-width: 0;
+  overflow: visible;
+  position: relative;
+  box-shadow: 0 12px 28px rgb(24 35 43 / 9%);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.kinshima-page .kp-featured-clans article:hover {
+  box-shadow: 0 16px 34px rgb(18 63 112 / 20%);
+  transform: translateY(-3px);
+}
+
+.kinshima-page .kp-featured-person {
+  grid-row: 2;
+  min-height: 0;
+  border-radius: 16px 16px 0 0;
+  width: 100%;
+}
+
+.kinshima-page .kp-featured-person img {
+  object-position: center top;
+}
+
+.kinshima-page .kp-featured-crest {
+  height: 126px;
+  left: 50%;
+  position: absolute;
+  justify-self: center;
+  top: -24px;
+  transform: translateX(-50%);
+  width: 136px;
+  z-index: 1;
+}
+
+.kinshima-page .kp-featured-crest img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-featured-clans article > div:last-child {
+  background: var(--kinshima-blue);
+  border-radius: 0 0 16px 16px;
+  display: grid;
+  grid-row: 3;
+  min-width: 0;
+  padding: 13px 10px 15px;
+  place-content: center;
+  row-gap: 4px;
+  width: 100%;
+}
+
+.kinshima-page .kp-featured-clans h3 {
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.kinshima-page .kp-featured-clans p,
+.kinshima-page .kp-featured-clans a {
+  color: #f5fbff;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.kinshima-page .kp-featured-clans p {
+  min-height: 40px;
+}
+
+.kinshima-page .kp-featured-clans .kp-featured-clan-link {
+  position: relative;
+  z-index: 1;
+}
+
+.kinshima-page .kp-featured-clans .kp-featured-clan-link::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.kinshima-page .kp-featured-clans article:has(.kp-featured-clan-link:focus-visible) {
+  outline: 3px solid var(--kinshima-blue-bright);
+  outline-offset: 3px;
+}
+
+.kinshima-page .kp-heroes-clans > .kp-action {
+  margin-top: 24px;
+}
+
+.kinshima-page .kp-order-cards {
+  background: #dceaf3;
+  padding-bottom: 50px;
+  text-align: center;
+}
+
+.kinshima-page .kp-order-banner {
+  height: 580px;
+  margin-bottom: -130px;
+  width: 100%;
+}
+
+.kinshima-page .kp-order-cards > div:last-of-type {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: -168px auto -140px;
+  max-width: 1200px;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.kinshima-page .kp-order-cards article {
+  align-content: start;
+  background: rgb(255 255 255 / 96%);
+  border: 1px solid rgb(18 63 112 / 8%);
+  border-radius: 20px;
+  box-shadow: 0 18px 45px rgb(18 63 112 / 12%);
+  display: grid;
+  grid-template-rows: 230px auto 1fr auto;
+  justify-items: center;
+  min-height: 420px;
+  padding: 18px 26px 26px;
+}
+
+.kinshima-page .kp-order-cards h3 {
+  font-size: 38px;
+  line-height: 1.05;
+  margin: 4px 0 10px;
+}
+
+.kinshima-page .kp-order-cards p {
+  font-size: 17px;
+  line-height: 1.35;
+  margin: 0;
+  max-width: 280px;
+}
+
+.kinshima-page .kp-order-cards article > a {
+  color: inherit;
+  margin-top: 14px;
+}
+
+.kinshima-page .kp-order-cards > .kp-action {
+  margin-top: 140px;
+  position: relative;
+  z-index: 3;
+}
+
+.kinshima-page .kp-herald-cta {
+  align-items: center;
+  background: #d7e7f4;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: center;
+  min-height: 430px;
+}
+
+.kinshima-page .kp-herald-mark {
+  height: 250px;
+  width: min(260px, 52vw);
+}
+
+.kinshima-page .kp-herald-mark img {
+  object-fit: contain;
+}
+
+@media (max-width: 1000px) {
+
+  .kinshima-page .kp-featured-clans {
+    grid-template-columns: repeat(5, minmax(190px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .kinshima-page .kp-league-hero { height: 480px; margin-bottom: 0; }
+  .kinshima-page .kp-league-wordmark { bottom: 116px; height: 190px; padding: 10px 14px; width: 82vw; }
+  .kinshima-page .kp-league-hero > p { font-size: 21px; padding: 55px 16px 20px; }
+  .kinshima-page .kp-league-join { height: 300px; margin-bottom: 0; }
+  .kinshima-page .kp-league-intro { height: 560px; }
+  .kinshima-page .kp-league-intro-wordmark { height: 170px; margin: -12px auto -2px; width: 320px; }
+  .kinshima-page .kp-league-intro > div:last-child { border-radius: 16px; padding: 16px 18px 18px; width: calc(100% - 24px); }
+  .kinshima-page .kp-league-intro h1 { font-size: 42px; line-height: 1; margin-bottom: 8px; }
+  .kinshima-page .kp-league-intro p { font-size: 15px; line-height: 1.38; margin-bottom: 6px; }
+  .kinshima-page .kp-league-transition-banner { height: 220px; }
+  .kinshima-page .kp-league-transition-banner-wide { height: 270px; margin-top: 24px; }
+  .kinshima-page .kp-foundation-cards,
+  .kinshima-page .kp-order-cards > div:last-of-type { grid-template-columns: 1fr; }
+  .kinshima-page .kp-foundation-cards article { gap: 12px; grid-template-rows: 138px auto 1fr auto; min-height: 360px; }
+  .kinshima-page .kp-foundation-mark { height: 138px; width: 190px; }
+  .kinshima-page .kp-featured-clans { grid-template-columns: repeat(5, 170px); }
+  .kinshima-page .kp-featured-clans article { grid-template-rows: 44px 250px 112px; }
+  .kinshima-page .kp-featured-crest { height: 96px; top: -18px; width: 112px; }
+  .kinshima-page .kp-order-cards > div:last-of-type { margin: -136px auto -96px; padding: 0 18px; }
+  .kinshima-page .kp-order-cards > .kp-action { margin-top: 96px; }
+  .kinshima-page .kp-order-banner { height: 300px; margin-bottom: -55px; }
+  .kinshima-page .kp-order-cards article { grid-template-rows: 180px auto 1fr auto; min-height: 340px; padding: 18px 24px; }
+  .kinshima-page .kp-herald-cta { min-height: 310px; }
+}

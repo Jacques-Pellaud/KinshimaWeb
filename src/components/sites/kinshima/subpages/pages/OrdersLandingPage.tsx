@@ -1,0 +1,13 @@
+"use client";
+
+import { Action, Picture } from "../shared";
+import { KinshimaLink } from "../../KinshimaChrome";
+
+export function OrdersLanding({ route }: { route: string }) {
+  const orders = [
+    { name: "L'ordre des Alfherjar", body: "Protecteurs invincibles, les Alfherjars sont le bouclier et la lance de la Ligue. Conduit par le Centurion des Scarabées, cet ordre est la garde prétorienne de la plus grande institution des arts martiaux d’Indraz.", image: 7, href: "/la-ligue-kinshima/les-ordres/alfherjar" },
+    { name: "L'ordre des Seidrir", body: "Tactique, soins et renseignements, la sagesse des Seidrirs guide les clans et la Ligue vers la victoire. Sous l'autorité du Sage des Méduses, ils conseillent le commandant et les chefs de clan en temps de crise.", image: 8, href: "/la-ligue-kinshima/les-ordres/seidrir" },
+    { name: "L’ordre des Walfae", body: "Gardiennes du cœur de Kinshima, les guerrières Walfaës sont les lames secrètes du Commandant. Forces spéciales de la Ligue, elles agissent pour garantir la sécurité des secrets de Kinshima.", image: 9, href: "/la-ligue-kinshima/les-ordres/walfae" },
+  ];
+  return <div className="kp-orders-page"><section className="kp-orders-hero"><Picture route={route} index={4} className="kp-orders-hero-photo" priority display /><Picture route={route} index={5} className="kp-orders-hero-mark" decorative /><div><h1>Les 3 Ordres</h1><p>Pour la première fois depuis des siècles d&apos;existence, la Ligue Kinshima est attaquée. Le commandant Aestir a décidé de reformer les ordres anciens, jusqu&apos;alors disparus, qui servaient autrefois les Éclats Majeurs et les Alfènes.</p><p>Les trois ordres ont pour mission de protéger la Ligue Kinshima et le sanctuaire des Alfènes et sont composés des guerriers au médaillon, l&apos;élite de Kinshima, issus de tous les clans.</p><p>Chaque ordre reçoit des missions spécifiques à ses compétences, de la protection rapprochée du commandant à la planification tactique des combats et la défense des portes du sanctuaire.</p></div></section><Picture route={route} index={6} className="kp-full-banner" decorative display /><section className="kp-order-list">{orders.map((order, index) => <article className={`kp-order-row order-${index}${index % 2 ? " reverse" : ""}`} key={order.name}><KinshimaLink href={order.href}><Picture route={route} index={order.image} className="kp-order-mark" decorative /></KinshimaLink><div><KinshimaLink href={order.href}><h2>{order.name}</h2></KinshimaLink><p>{order.body}</p><Action href={order.href}>Découvrir l&apos;ordre</Action></div></article>)}</section></div>;
+}

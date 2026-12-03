@@ -1,0 +1,127 @@
+
+
+
+.kinshima-page .kp-hugen-page {
+  background: #fff;
+}
+
+.kinshima-page .kp-hugen-hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+
+.kinshima-page .kp-hugen-hero-image {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.kinshima-page .kp-hugen-hero {
+  height: 720px;
+}
+
+.kinshima-page .kp-hugen-hero::after {
+  background: #1b17144a;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.kinshima-page .kp-hugen-card-art {
+  height: min(600px, 50vw);
+  left: 50%;
+  position: absolute;
+  top: 70px;
+  transform: translateX(-50%);
+  width: min(700px, 60vw);
+  z-index: 1;
+}
+
+.kinshima-page .kp-hugen-card-art img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-hugen-intro {
+  background: #e8e8e8;
+  margin: auto;
+  padding: 40px 8%;
+  text-align: center;
+}
+
+.kinshima-page .kp-hugen-intro p {
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 0 auto 13px;
+  max-width: 860px;
+}
+
+.kinshima-page .kp-hugen-callout {
+  background: #777;
+  color: #fff;
+  padding: 24px 0 0;
+  text-align: center;
+}
+
+.kinshima-page .kp-hugen-callout h1 {
+  font-size: clamp(42px, 5.4vw, 76px);
+  line-height: 1.05;
+  margin-bottom: 22px;
+}
+
+.kinshima-page .kp-hugen-callout > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.kinshima-page .kp-hugen-howto {
+  height: 350px;
+}
+
+.kinshima-page .kp-hugen-rules {
+  background: #292929;
+  color: #fff;
+  padding: 45px 20px 55px;
+  text-align: center;
+}
+
+.kinshima-page .kp-hugen-rules h2 {
+  font-size: 44px;
+  margin-bottom: 20px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.kinshima-page .kp-hugen-rules a {
+  background: linear-gradient(100deg, #0785d8, #0d2c9e);
+  border-radius: 28px;
+  color: #fff;
+  display: inline-block;
+  font-size: 29px;
+  letter-spacing: 0.12em;
+  padding: 9px 28px;
+  text-decoration: none;
+}
+
+.kinshima-page .kp-hugen-rules span {
+  font-family: sans-serif;
+  font-size: 24px;
+}
+
+.kinshima-page .kp-hugen-gallery {
+  background: #ddeaf7;
+  padding: 45px 4%;
+}
+
+@media (max-width: 760px) {
+  .kinshima-page .kp-hugen-hero { height: 430px; }
+  .kinshima-page .kp-hugen-card-art { height: 350px; top: 35px; width: 85vw; }
+  .kinshima-page .kp-hugen-intro { padding: 25px 18px; }
+  .kinshima-page .kp-hugen-intro p { font-size: 16px; }
+  .kinshima-page .kp-hugen-callout h1 { font-size: 38px; }
+  .kinshima-page .kp-hugen-callout > div:last-child { grid-template-columns: 1fr; }
+  .kinshima-page .kp-hugen-howto { height: 240px; }
+  .kinshima-page .kp-hugen-rules h2 { font-size: 34px; }
+  .kinshima-page .kp-hugen-rules a { font-size: 20px; }
+}

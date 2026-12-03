@@ -1,0 +1,507 @@
+
+
+.kinshima-page .kp-projects-page {
+  background: #fff;
+}
+.kinshima-page .kp-projects-hero {
+  min-height: 860px;
+  overflow: hidden;
+  padding-top: 0;
+  position: relative;
+}
+
+.kinshima-page .kp-projects-hero-image {
+  height: 820px;
+  width: 100%;
+}
+
+.kinshima-page .kp-projects-hero-image img {
+  object-position: center 45%;
+}
+
+.kinshima-page .kp-display-background.kp-projects-hero-image {
+  background-position: center 45%;
+}
+
+.kinshima-page .kp-project-hero-logos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
+  justify-items: center;
+  align-items: center;
+  column-gap: clamp(12px, 3vw, 32px);
+  row-gap: 2px;
+  height: auto;
+  left: 0;
+  position: absolute;
+  top: 0;
+  transform: none;
+  width: 100%;
+  z-index: 1;
+  isolation: isolate;
+  padding: 16px 4% 28px;
+}
+.kinshima-page .kp-project-hero-logos::before {
+  background:
+    radial-gradient(
+      ellipse 65% 90% at 50% 40% in oklab,
+      rgb(7 28 57 / 76%) 0%,
+      rgb(7 28 57 / 62%) 50%,
+      rgb(7 28 57 / 28%) 80%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(7 28 57 / 78%) 0%,
+      rgb(7 28 57 / 55%) 35%,
+      transparent 85%
+    );
+  border-radius: 0 0 50% 50% / 0 0 45% 45%;
+  content: "";
+  filter: blur(16px);
+  inset: -10px -50px -15px -50px;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.kinshima-page .kp-project-logo {
+  height: 190px;
+  width: 100%;
+  max-width: 360px;
+  position: relative;
+  z-index: 1;
+}
+.kinshima-page .kp-project-logo:nth-child(1) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 200px;
+  max-width: 420px;
+  margin-top: -10px;
+}
+
+.kinshima-page .kp-project-logo:nth-child(2) {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.kinshima-page .kp-project-logo:nth-child(3) {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.kinshima-page .kp-project-logo img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-projects-intro {
+  background: #ffffffdb;
+  box-shadow: 0 4px 18px #0002;
+  left: 50%;
+  max-width: 860px;
+  padding: 26px 38px 28px;
+  position: absolute;
+  text-align: center;
+  top: 480px;
+  transform: translateX(-50%);
+  width: min(86%, 860px);
+  z-index: 2;
+}
+
+.kinshima-page .kp-projects-intro h1 {
+  font-size: clamp(48px, 5.6vw, 76px);
+  line-height: 1.05;
+  margin-bottom: 9px;
+}
+
+.kinshima-page .kp-projects-intro p {
+  font-size: clamp(16px, 1.55vw, 21px);
+  line-height: 1.45;
+}
+
+.kinshima-page .kp-project-list {
+  background: #eee;
+  padding: 0 4.5%;
+}
+
+.kinshima-page .kp-project-row {
+  align-items: center;
+  border-bottom: 1px solid #999;
+  display: grid;
+  gap: 38px;
+  grid-template-columns: 70px minmax(0, 1fr) minmax(230px, 390px);
+  min-height: 440px;
+  padding: 46px 2%;
+}
+
+.kinshima-page .kp-project-row.reverse {
+  grid-template-columns: minmax(230px, 390px) minmax(0, 1fr) 70px;
+}
+
+.kinshima-page .kp-project-row.reverse .kp-project-number {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.kinshima-page .kp-project-row.reverse .kp-project-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.kinshima-page .kp-project-row.reverse .kp-project-row-image {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.kinshima-page .kp-project-number {
+  align-self: start;
+  color: #575757;
+  font-size: 30px;
+}
+
+.kinshima-page .kp-project-copy h2 {
+  font-size: clamp(32px, 3.6vw, 52px);
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.kinshima-page .kp-project-copy p {
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 650px;
+}
+
+.kinshima-page .kp-project-copy .kp-action {
+  margin-top: 22px;
+}
+
+.kinshima-page .kp-project-row-image {
+  height: 300px;
+}
+
+.kinshima-page .kp-project-row-image img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-team-section {
+  background: #e7e7e7;
+  padding: 52px 4% 68px;
+}
+
+.kinshima-page .kp-team-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: auto;
+  max-width: 1400px;
+}
+
+.kinshima-page .kp-project-team-banner {
+  height: 400px;
+  width: 100%;
+}
+
+.kinshima-page .kp-team-card {
+  min-width: 0;
+}
+
+.kinshima-page .kp-team-photo {
+  aspect-ratio: 1.03;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.kinshima-page .kp-team-card h3 {
+  font-size: clamp(17px, 1.4vw, 22px);
+  line-height: 1.15;
+}
+
+.kinshima-page .kp-team-card p {
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.35;
+}
+
+.kinshima-page .kp-quote-feature {
+  align-items: stretch;
+  background: #d5e6f3;
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 430px) 1fr;
+  min-height: 664px;
+}
+
+.kinshima-page .kp-quote-photo,
+.kinshima-page .kp-quote-side-photo {
+  height: 100%;
+  min-height: 664px;
+}
+
+.kinshima-page .kp-quote-feature blockquote {
+  align-self: center;
+  background: #e1edf7;
+  font-size: 27px;
+  line-height: 1.35;
+  padding: 35px 30px;
+  text-align: center;
+}
+
+.kinshima-page .kp-quote-feature cite {
+  display: block;
+  font-size: 17px;
+  font-style: normal;
+  margin-top: 15px;
+}
+
+.kinshima-page .kp-project-bio-banner {
+  height: 500px;
+  width: 100%;
+}
+
+.kinshima-page .kp-bio-list {
+  background: #d6d6d6;
+  display: grid;
+  gap: 34px;
+  padding: 48px 5%;
+}
+
+.kinshima-page .kp-bio-row {
+  align-items: center;
+  background: #fff;
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  margin: auto;
+  max-width: 1180px;
+  min-height: 540px;
+  width: 100%;
+}
+
+.kinshima-page .kp-bio-row.reverse {
+  grid-template-columns: 1fr 32%;
+}
+
+.kinshima-page .kp-bio-row.reverse .kp-bio-photo {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.kinshima-page .kp-bio-row.reverse > div {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.kinshima-page .kp-bio-photo {
+  height: 100%;
+  min-height: 540px;
+}
+
+.kinshima-page .kp-bio-row > div {
+  padding: 38px clamp(28px, 7vw, 90px);
+}
+
+.kinshima-page .kp-bio-row h2 {
+  font-size: 42px;
+}
+
+.kinshima-page .kp-bio-row h3 {
+  font-size: 20px;
+  margin: 5px 0 18px;
+}
+
+.kinshima-page .kp-bio-row p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.kinshima-page .kp-volunteers {
+  align-items: center;
+  background: #d6d6d6;
+  display: grid;
+  gap: 50px;
+  grid-template-columns: 1fr 1fr;
+  padding: 48px 7%;
+}
+
+.kinshima-page .kp-volunteer-mark {
+  height: 500px;
+}
+
+.kinshima-page .kp-volunteer-mark img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-volunteers > div {
+  background: #fff;
+  padding: 42px;
+  text-align: center;
+}
+
+.kinshima-page .kp-volunteers h2 {
+  font-size: 42px;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.kinshima-page .kp-volunteers p {
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.kinshima-page .kp-photographer {
+  align-content: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.kinshima-page .kp-photographer h2 {
+  font-size: 30px;
+}
+
+.kinshima-page .kp-photographer a {
+  color: inherit;
+}
+
+.kinshima-page .kp-project-footer-logo {
+  align-items: center;
+  background: #c9dfef;
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.kinshima-page .kp-project-footer-mark {
+  height: 250px;
+  width: 180px;
+}
+
+.kinshima-page .kp-project-footer-mark img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-projects-intro {
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 20px;
+}
+
+.kinshima-page .kp-bio-list {
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+}
+
+.kinshima-page .kp-project-row {
+  gap: clamp(24px, 4vw, 70px);
+  min-height: 500px;
+}
+
+.kinshima-page .kp-project-copy h2,
+.kinshima-page .kp-bio-row h2 {
+  color: var(--kinshima-blue);
+}
+
+.kinshima-page .kp-project-copy p,
+.kinshima-page .kp-bio-row p {
+  color: #42515a;
+}
+
+.kinshima-page .kp-team-card {
+  border-radius: 16px;
+}
+
+.kinshima-page .kp-team-card {
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(24 35 43 / 7%);
+  padding: 12px;
+}
+
+.kinshima-page .kp-team-photo {
+  margin-bottom: 14px;
+}
+
+.kinshima-page .kp-team-card h3 {
+  color: var(--kinshima-blue);
+}
+
+.kinshima-page .kp-quote-feature blockquote {
+  border-left: 4px solid var(--kinshima-blue-bright);
+  border-radius: 14px;
+  color: var(--kinshima-ink);
+}
+
+@media (max-width: 760px) {
+
+  .kinshima-page .kp-projects-intro {
+    border-radius: 14px;
+    padding: 22px;
+  }
+
+  .kinshima-page .kp-project-row {
+    gap: 22px;
+    min-height: 0;
+    padding: 34px 20px;
+  }
+
+  .kinshima-page .kp-team-card {
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .kinshima-page .kp-team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .kinshima-page .kp-projects-hero { min-height: 680px; }
+  .kinshima-page .kp-projects-hero-image { height: 640px; }
+  .kinshima-page .kp-project-hero-logos {
+    column-gap: 12px;
+    row-gap: 6px;
+    top: 0;
+    width: 100%;
+    padding: 12px 10px 20px;
+  }
+  .kinshima-page .kp-project-logo { height: 110px; max-width: 170px; }
+  .kinshima-page .kp-project-logo:nth-child(1) { height: 120px; max-width: 210px; margin-top: -6px; }
+  .kinshima-page .kp-projects-intro { padding: 18px; top: 280px; width: 92%; }
+  .kinshima-page .kp-projects-intro h1 { font-size: 42px; }
+  .kinshima-page .kp-projects-intro p { font-size: 15px; }
+  .kinshima-page .kp-project-list { padding: 0 16px; }
+  .kinshima-page .kp-project-row,
+  .kinshima-page .kp-project-row.reverse { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 32px 8px; }
+  .kinshima-page .kp-project-number { align-self: center; font-size: 20px; }
+  .kinshima-page .kp-project-copy { text-align: center; }
+  .kinshima-page .kp-project-copy h2 { font-size: 32px; }
+  .kinshima-page .kp-project-copy p { font-size: 16px; }
+  .kinshima-page .kp-project-row-image { height: 250px; width: 100%; }
+  .kinshima-page .kp-project-team-banner { height: 220px; }
+  .kinshima-page .kp-team-section { padding: 36px 18px; }
+  .kinshima-page .kp-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kinshima-page .kp-quote-feature { display: flex; flex-direction: column; }
+  .kinshima-page .kp-quote-photo,
+  .kinshima-page .kp-quote-side-photo { min-height: 260px; }
+  .kinshima-page .kp-quote-feature { min-height: 0; }
+  .kinshima-page .kp-quote-feature blockquote { font-size: 22px; margin: 0; }
+  .kinshima-page .kp-bio-list { gap: 18px; padding: 24px 14px; }
+  .kinshima-page .kp-bio-row,
+  .kinshima-page .kp-bio-row.reverse { display: flex; flex-direction: column; }
+  .kinshima-page .kp-bio-photo { min-height: 260px; width: 100%; }
+  .kinshima-page .kp-project-bio-banner { height: 230px; }
+  .kinshima-page .kp-bio-row > div { padding: 22px; }
+  .kinshima-page .kp-bio-row h2 { font-size: 34px; }
+  .kinshima-page .kp-volunteers { display: flex; flex-direction: column; gap: 16px; padding: 30px 18px; }
+  .kinshima-page .kp-volunteer-mark { height: 220px; width: 100%; }
+  .kinshima-page .kp-volunteers > div { padding: 24px; }
+  .kinshima-page .kp-volunteers h2 { font-size: 33px; }
+  .kinshima-page .kp-project-footer-mark { height: 210px; width: 150px; }
+}
+
+@container (inline-size < 760px) {
+  .kinshima-page .kp-project-list,
+  .kinshima-page .kp-team-section {
+    padding-inline: var(--kinshima-gutter, 18px);
+  }
+}

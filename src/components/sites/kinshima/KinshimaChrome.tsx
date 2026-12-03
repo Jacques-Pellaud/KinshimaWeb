@@ -8,6 +8,7 @@ import { KinshimaImage } from "./KinshimaImage";
 import "./kinshima.css";
 
 const links = {
+  gallery: "/galerie-photos",
   projects: "/les-projets",
   narrative: "/amn",
   league: "/la-ligue-kinshima",
@@ -267,7 +268,10 @@ export function KinshimaFooter({ onContactClick }: { onContactClick: () => void 
           <div className="footer-column" key={`footer-${index}`}>
             {column.map((link) => (
               link.label === "Contact" ? (
-                <button className="footer-link contact-trigger" key={link.label} type="button" onClick={onContactClick}>{link.label}</button>
+                <div className="footer-contact-group" key={link.label}>
+                  <button className="footer-link contact-trigger" type="button" onClick={onContactClick}>{link.label}</button>
+                  <KinshimaLink className="footer-link" href={links.gallery}>Galerie photos</KinshimaLink>
+                </div>
               ) : (
                 <KinshimaLink className="footer-link" href={link.href} key={link.label}>{link.label}</KinshimaLink>
               )

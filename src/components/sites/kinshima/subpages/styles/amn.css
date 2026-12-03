@@ -1,0 +1,557 @@
+
+
+
+.kinshima-page .kp-narrative-page {
+  background: #fff;
+}
+
+
+.kinshima-page .kp-martial-base cite {
+  display: block;
+  font-size: 17px;
+  font-style: normal;
+  margin-top: 15px;
+}
+
+
+.kinshima-page .kp-pillar-detail h3 {
+  color: var(--kinshima-blue);
+}
+
+
+.kinshima-page .kp-pillar-detail > div > p:last-child {
+  color: #42515a;
+}
+
+
+.kinshima-page .kp-amn-quote blockquote {
+  border-left: 4px solid var(--kinshima-blue-bright);
+  border-radius: 14px;
+  color: var(--kinshima-ink);
+}
+.kinshima-page .kp-narrative-hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+.kinshima-page .kp-narrative-hero {
+  height: 756px;
+}
+
+.kinshima-page .kp-narrative-hero-image {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.kinshima-page .kp-narrative-hero::after {
+  background: linear-gradient(90deg, #15233177, #15233116, #15233170);
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.kinshima-page .kp-narrative-hero > div:last-child {
+  align-items: center;
+  background: #10243c35;
+  color: white;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  text-shadow: 0 2px 6px #0008;
+  z-index: 1;
+}
+
+.kinshima-page .kp-narrative-hero h1 {
+  font-size: clamp(54px, 7.3vw, 96px);
+  line-height: 1.08;
+}
+
+.kinshima-page .kp-narrative-callout {
+  align-items: center;
+  background: #e1edf7;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 385px;
+}
+
+.kinshima-page .kp-narrative-callout-image {
+  height: 100%;
+  min-height: 385px;
+}
+
+.kinshima-page .kp-narrative-callout > div:last-child {
+  padding: 36px 8%;
+  text-align: center;
+}
+
+.kinshima-page .kp-narrative-callout p {
+  font-size: clamp(28px, 3.1vw, 43px);
+  line-height: 1.24;
+}
+
+.kinshima-page .kp-narrative-callout .kp-action {
+  margin-top: 20px;
+}
+
+.kinshima-page .kp-narrative-intro {
+  background: #fff;
+  min-height: 810px;
+  overflow: hidden;
+  padding-bottom: 42px;
+  position: relative;
+}
+
+.kinshima-page .kp-wide-art {
+  height: 520px;
+  width: 100%;
+}
+
+.kinshima-page .kp-narrative-title {
+  left: 50%;
+  position: absolute;
+  top: 100px;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+}
+
+.kinshima-page .kp-narrative-title h2 {
+  font-size: clamp(46px, 5vw, 72px);
+  line-height: 1.1;
+}
+
+.kinshima-page .kp-narrative-title p {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 9px auto 0;
+  max-width: 750px;
+}
+
+.kinshima-page .kp-reading-panel {
+  background: #ffffffeb;
+  box-shadow: 0 3px 16px #0002;
+  margin: -70px auto 0;
+  max-width: 800px;
+  padding: 32px 42px;
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.kinshima-page .kp-reading-panel p {
+  font-size: 19px;
+  line-height: 1.52;
+  margin-bottom: 14px;
+}
+
+.kinshima-page .kp-reading-panel a {
+  color: inherit;
+}
+
+.kinshima-page .kp-pillar-intro {
+  background: #151112;
+  min-height: 470px;
+  overflow: hidden;
+  position: relative;
+}
+
+.kinshima-page .kp-pillar-banner {
+  height: 470px;
+  width: 100%;
+}
+
+.kinshima-page .kp-pillar-copy {
+  background: #fff;
+  color: #171717;
+  left: 50%;
+  max-width: 555px;
+  padding: 31px 40px;
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(86%, 555px);
+}
+
+.kinshima-page .kp-pillar-copy p {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.52;
+}
+
+.kinshima-page .kp-amn-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.kinshima-page .kp-amn-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.kinshima-page .kp-amn-carousel-slide {
+  flex: 0 0 100%;
+  height: clamp(270px, 25.1vw, 466px);
+  min-width: 100%;
+  overflow: hidden;
+  position: relative;
+  scroll-snap-align: center;
+}
+
+.kinshima-page .kp-amn-carousel-slide img {
+  object-fit: cover;
+}
+
+.kinshima-page .kp-amn-carousel-arrow {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  font-size: 92px;
+  height: 100%;
+  justify-content: center;
+  line-height: 1;
+  padding: 0 24px;
+  position: absolute;
+  top: 0;
+  text-shadow: 0 1px 5px #000;
+  width: 13%;
+  z-index: 1;
+}
+
+.kinshima-page .kp-amn-carousel-arrow:hover,
+.kinshima-page .kp-amn-carousel-arrow:focus-visible {
+  background: #0003;
+}
+
+.kinshima-page .kp-amn-carousel-arrow.previous {
+  left: 0;
+}
+
+.kinshima-page .kp-amn-carousel-arrow.next {
+  right: 0;
+}
+
+.kinshima-page .kp-amn-carousel-dots {
+  bottom: 17px;
+  display: flex;
+  gap: 9px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.kinshima-page .kp-amn-carousel-dots button {
+  background: #fff8;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 11px;
+  padding: 0;
+  width: 11px;
+}
+
+.kinshima-page .kp-amn-carousel-dots button.active {
+  background: #fff;
+}
+
+.kinshima-page .kp-martial-base {
+  align-items: center;
+  display: grid;
+  gap: 45px;
+  grid-template-columns: 1fr 1fr;
+  padding: 70px 8%;
+}
+
+.kinshima-page .kp-martial-base > div > p {
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.kinshima-page .kp-martial-base blockquote {
+  border-left: 4px solid #d8b936;
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 28px 0 0;
+  padding: 10px 22px;
+}
+
+.kinshima-page .kp-martial-photo {
+  height: 540px;
+}
+
+.kinshima-page .kp-amn-quote {
+  align-items: stretch;
+  background: #d8d8d8;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 557px;
+}
+
+.kinshima-page .kp-amn-quote-image {
+  height: 100%;
+  min-height: 557px;
+}
+
+.kinshima-page .kp-amn-quote blockquote {
+  align-self: center;
+  background: #fff;
+  font-size: 26px;
+  line-height: 1.45;
+  margin: 28px;
+  padding: 34px;
+}
+
+.kinshima-page .kp-pillars-section {
+  background: #e1edf7;
+  padding: 60px 4% 70px;
+}
+
+.kinshima-page .kp-pillar-icons {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0 auto 60px;
+  max-width: 1360px;
+  text-align: center;
+}
+
+.kinshima-page .kp-pillar-icons article {
+  min-width: 0;
+  padding: 15px;
+}
+
+.kinshima-page .kp-pillar-icon {
+  aspect-ratio: 1;
+  background: #fff;
+  border: 3px solid #e6c22b;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  max-width: 180px;
+  padding: 15px;
+}
+
+.kinshima-page .kp-pillar-icon img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-pillar-icons span {
+  display: block;
+  font-size: 16px;
+}
+
+.kinshima-page .kp-pillar-icons h3 {
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+.kinshima-page .kp-pillar-icons p {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.kinshima-page .kp-pillar-details {
+  display: grid;
+  gap: 28px;
+  margin: auto;
+  max-width: 1260px;
+}
+
+.kinshima-page .kp-pillar-detail {
+  align-items: center;
+  background: #fff;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 335px;
+}
+
+.kinshima-page .kp-pillar-detail.reverse .kp-pillar-photo {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.kinshima-page .kp-pillar-detail.reverse > div {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.kinshima-page .kp-pillar-photo {
+  height: 100%;
+  min-height: 335px;
+}
+
+.kinshima-page .kp-pillar-detail > div {
+  position: relative;
+  padding: 32px 7%;
+}
+
+.kinshima-page .kp-pillar-detail-icon {
+  background: #fff;
+  border: 3px solid #e6c22b;
+  border-radius: 50%;
+  height: 104px;
+  position: absolute;
+  right: 24px;
+  top: 20px;
+  width: 104px;
+  padding: 8px;
+}
+
+.kinshima-page .kp-pillar-detail-icon img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-pillar-detail h3 {
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.kinshima-page .kp-pillar-detail > div > p:last-child {
+  font-size: 18px;
+  line-height: 1.48;
+  margin-top: 12px;
+}
+
+.kinshima-page .kp-confidence-section {
+  padding: 70px 5%;
+  text-align: center;
+}
+
+.kinshima-page .kp-confidence-section > div {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: auto;
+  max-width: 1100px;
+}
+
+.kinshima-page .kp-confidence-section article {
+  align-items: center;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 40% 40%, #d8eaf7, #88b4d2);
+  border-radius: 50%;
+  display: flex;
+  font-size: 29px;
+  justify-content: center;
+  padding: 14%;
+  overflow: hidden;
+  position: relative;
+}
+
+.kinshima-page .kp-confidence-bg {
+  border-radius: 50%;
+  inset: 0;
+  opacity: 0.38;
+  position: absolute;
+}
+
+.kinshima-page .kp-confidence-bg img {
+  object-position: center;
+}
+
+.kinshima-page .kp-confidence-section article > div:last-child {
+  position: relative;
+  z-index: 1;
+}
+
+.kinshima-page .kp-confidence-section h3 {
+  font-size: 22px;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.kinshima-page .kp-confidence-section article p {
+  font-size: 15px;
+  line-height: 1.32;
+}
+
+.kinshima-page .kp-enthusiasm {
+  position: relative;
+}
+
+.kinshima-page .kp-amn-transition-banner {
+  height: 399px;
+  width: 100%;
+}
+
+.kinshima-page .kp-enthusiasm-image {
+  height: 1033px;
+  width: 100%;
+}
+
+.kinshima-page .kp-enthusiasm > div:last-child {
+  background: #fff;
+  left: 50%;
+  max-width: 600px;
+  padding: 30px 38px;
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 86%;
+}
+
+.kinshima-page .kp-enthusiasm h2 {
+  font-size: 40px;
+}
+
+.kinshima-page .kp-enthusiasm p {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .kinshima-page .kp-narrative-hero { height: 510px; }
+  .kinshima-page .kp-narrative-hero h1 { font-size: 44px; }
+  .kinshima-page .kp-narrative-callout { display: flex; flex-direction: column; }
+  .kinshima-page .kp-narrative-callout-image { min-height: 255px; width: 100%; }
+  .kinshima-page .kp-narrative-callout > div:last-child { padding: 24px; }
+  .kinshima-page .kp-narrative-callout p { font-size: 29px; }
+  .kinshima-page .kp-narrative-intro { min-height: 0; padding-bottom: 30px; }
+  .kinshima-page .kp-narrative-intro .kp-wide-art { height: 390px; }
+  .kinshima-page .kp-narrative-title { top: 45px; }
+  .kinshima-page .kp-narrative-title h2 { font-size: 38px; }
+  .kinshima-page .kp-narrative-title p { font-size: 22px; }
+  .kinshima-page .kp-reading-panel { margin: -28px 14px 0; padding: 22px; }
+  .kinshima-page .kp-reading-panel p { font-size: 16px; }
+  .kinshima-page .kp-pillar-intro,
+  .kinshima-page .kp-martial-base,
+  .kinshima-page .kp-pillar-detail,
+  .kinshima-page .kp-pillar-detail.reverse { display: flex; flex-direction: column; }
+  .kinshima-page .kp-pillar-banner { min-height: 250px; width: 100%; }
+  .kinshima-page .kp-pillar-intro { min-height: 390px; }
+  .kinshima-page .kp-pillar-banner { height: 390px; min-height: 390px; }
+  .kinshima-page .kp-pillar-copy { padding: 22px 24px; }
+  .kinshima-page .kp-pillar-copy p { font-size: 18px; }
+  .kinshima-page .kp-amn-carousel-arrow { font-size: 62px; padding: 0 8px; }
+  .kinshima-page .kp-martial-base { padding: 35px 20px; }
+  .kinshima-page .kp-martial-photo { height: 300px; width: 100%; }
+  .kinshima-page .kp-amn-quote { display: flex; flex-direction: column; }
+  .kinshima-page .kp-amn-quote-image { min-height: 240px; width: 100%; }
+  .kinshima-page .kp-amn-quote blockquote { font-size: 19px; margin: 14px; padding: 22px; }
+  .kinshima-page .kp-pillar-icons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kinshima-page .kp-pillar-icons article:last-child { grid-column: 1 / -1; }
+  .kinshima-page .kp-pillar-details { gap: 16px; }
+  .kinshima-page .kp-pillar-photo { min-height: 260px; width: 100%; }
+  .kinshima-page .kp-pillar-detail > div { padding: 20px; }
+  .kinshima-page .kp-pillar-detail-icon { height: 74px; right: 16px; top: 14px; width: 74px; }
+  .kinshima-page .kp-pillar-detail h3 { font-size: 26px; }
+  .kinshima-page .kp-pillar-detail > div > p:last-child { font-size: 16px; }
+  .kinshima-page .kp-confidence-section > div { gap: 18px; grid-template-columns: 1fr; margin: auto; max-width: 310px; }
+  .kinshima-page .kp-confidence-section article { font-size: 15px; padding: 12%; }
+  .kinshima-page .kp-confidence-section h3 { font-size: 20px; }
+  .kinshima-page .kp-amn-transition-banner { height: 220px; }
+  .kinshima-page .kp-enthusiasm-image { height: 430px; }
+  .kinshima-page .kp-enthusiasm > div:last-child { padding: 18px; }
+  .kinshima-page .kp-enthusiasm h2 { font-size: 30px; }
+}

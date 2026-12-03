@@ -1,0 +1,367 @@
+.kinshima-page .nav-link.is-current {
+  border-bottom: 1px solid #171717;
+  border-top: 1px solid #171717;
+}
+
+.kinshima-page .kp-picture {
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.kinshima-page .kp-picture img {
+  object-fit: cover;
+}
+
+/* Shared fixed-window treatment for wide heroes and intentional separators. */
+.kinshima-page .kp-display-background {
+  background-attachment: scroll;
+  background-color: #203142;
+  background-image: var(--kp-display-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kinshima-page .kp-display-background {
+    background-attachment: fixed;
+  }
+
+  .kinshima-page .kp-display-background > img {
+    /* Keep the fallback image accessible while revealing the fixed background. */
+    animation: none !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 760px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .kinshima-page .kp-display-background {
+    background-attachment: scroll;
+  }
+
+  .kinshima-page .kp-display-background > img {
+    transform: none;
+    will-change: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .kinshima-page .kp-display-background {
+    background-color: Canvas;
+    background-image: none;
+  }
+}
+
+.kinshima-page .kp-section-title {
+  margin: 0 auto 30px;
+  max-width: 980px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.kinshima-page .kp-section-title h2 {
+  font-size: clamp(36px, 4.3vw, 64px);
+  line-height: 1.14;
+}
+
+.kinshima-page .kp-eyebrow {
+  font-size: 18px;
+  letter-spacing: 0.09em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.kinshima-page .kp-action {
+  align-items: center;
+  background: linear-gradient(100deg, #0785d8 0%, #0752b6 48%, #0d2c9e 100%);
+  border-radius: 24px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 15px;
+  justify-content: center;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+  min-height: 34px;
+  padding: 5px 24px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.kinshima-page .kp-action:hover,
+.kinshima-page .kp-action:focus-visible {
+  filter: brightness(1.12);
+}
+
+.kinshima-page .kp-full-banner {
+  height: clamp(270px, 42vw, 600px);
+  width: 100%;
+}
+
+/* Projects overview */
+
+/* Water drop / hanging teardrop:
+   hangs seamlessly across the entire width (overflows sides with negative inset so blur never cuts in),
+   with increased transparency so the artwork stays legible underneath */
+
+/* Inverted triangle formation: 2 logos on top (Indraz & Kinyobi), 1 logo centered below (Ligue Kinshima) */
+
+/* Shared editorial treatment for every subpage family */
+.kinshima-page :where(
+  .kp-projects-page,
+  .kp-narrative-page,
+  .kp-clans-page,
+  .kp-clan-profile,
+  .kp-league-page,
+  .kp-orders-page,
+  .kp-order-profile,
+  .kp-2026-page,
+  .kp-medallion-page,
+  .kp-heralds-page,
+  .kp-indraz-page,
+  .kp-company-page,
+  .kp-hugen-page
+) {
+  background: var(--kinshima-paper);
+}
+
+.kinshima-page .kp-section-title {
+  margin-bottom: clamp(28px, 4vw, 52px);
+  max-width: 1060px;
+}
+
+.kinshima-page .kp-section-title h2,
+.kinshima-page :where(
+  .kp-projects-intro h1,
+  .kp-narrative-title h2,
+  .kp-clans-hero h1,
+  .kp-orders-hero h1,
+  .kp-league-intro h1,
+  .kp-indraz-hero h1,
+  .kp-company-hero h1,
+  .kp-medallion-hero h1,
+  .kp-heralds-hero h1,
+  .kp-hugen-hero h1
+) {
+  color: var(--kinshima-blue);
+  text-wrap: balance;
+}
+
+.kinshima-page .kp-eyebrow {
+  color: var(--kinshima-blue-bright);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.kinshima-page .kp-action {
+  background: var(--kinshima-blue);
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgb(18 63 112 / 18%);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  min-height: 42px;
+  padding: 9px 24px;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.kinshima-page .kp-action:hover,
+.kinshima-page .kp-action:focus-visible {
+  background: var(--kinshima-blue-bright);
+  filter: none;
+  transform: translateY(-2px);
+}
+
+.kinshima-page :where(
+  .kp-project-list,
+  .kp-team-section,
+  .kp-pillars-section,
+  .kp-foundations,
+  .kp-heroes-clans,
+  .kp-order-cards,
+  .kp-clan-leaders,
+  .kp-clan-gallery,
+  .kp-medallion-group,
+  .kp-medallion-warriors,
+  .kp-heralds-group
+) {
+  background: var(--kinshima-paper-deep);
+}
+
+.kinshima-page :where(
+  .kp-project-row,
+  .kp-bio-row,
+  .kp-pillar-detail,
+  .kp-2026-story,
+  .kp-order-row,
+  .kp-clan-row,
+  .kp-foundation-cards article,
+  .kp-order-cards article
+) {
+  border-color: var(--kinshima-line);
+}
+
+.kinshima-page :where(
+  .kp-project-row,
+  .kp-bio-row,
+  .kp-pillar-detail,
+  .kp-2026-story,
+  .kp-order-row
+) > :where(div, article) {
+  text-wrap: pretty;
+}
+
+.kinshima-page :where(
+  .kp-project-row-image,
+  .kp-team-photo,
+  .kp-bio-photo,
+  .kp-pillar-photo,
+  .kp-confidence-bg,
+  .kp-foundation-mark,
+  .kp-order-mark,
+  .kp-featured-person,
+  .kp-clan-crest-link,
+  .kp-leader-photo,
+  .kp-medallion-person,
+  .kp-warrior-photo
+) {
+  border-radius: 14px;
+  overflow: clip;
+}
+
+.kinshima-page :where(
+  .kp-projects-intro,
+  .kp-reading-panel,
+  .kp-narrative-callout > div:last-child,
+  .kp-profile-title,
+  .kp-clan-quote blockquote,
+  .kp-order-story,
+  .kp-2026-date,
+  .kp-2026-prologue > div
+) {
+  box-shadow: var(--kinshima-shadow);
+}
+
+@media (max-width: 760px) {
+  .kinshima-page .kp-section-title h2 {
+    font-size: clamp(34px, 10vw, 52px);
+  }
+}
+
+/* Arts Martiaux Narratifs */
+
+.kinshima-page .kp-amn-carousel {
+  background: #050505;
+  min-height: clamp(270px, 25.1vw, 466px);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+/* League, clans and orders */
+
+.kinshima-page .kp-foundations {
+  background: #e1edf7;
+  padding: 58px 4% 66px;
+  text-align: center;
+}
+
+.kinshima-page .kp-foundations > p {
+  font-size: 19px;
+  margin: -10px auto 32px;
+  max-width: 760px;
+}
+
+.kinshima-page .kp-order-mark {
+  height: 230px;
+  max-width: 250px;
+  width: 100%;
+}
+
+.kinshima-page .kp-order-mark img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-clan-crest {
+  height: 100%;
+  width: 100%;
+}
+
+/* Clan detail pages */
+
+.kinshima-page .kp-gallery {
+  display: grid;
+  gap: 14px;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: auto;
+  max-width: 1380px;
+}
+
+.kinshima-page .kp-gallery-image {
+  aspect-ratio: 1;
+  min-height: 180px;
+}
+
+.kinshima-page .kp-gallery-image:nth-child(5n + 1) {
+  aspect-ratio: 1.45;
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.kinshima-page .kp-gallery-image:nth-child(7n + 3) {
+  aspect-ratio: 1.2;
+  grid-column: span 2;
+}
+
+.kinshima-page .kp-masonry .kp-gallery-image:nth-child(5n + 1) {
+  grid-row: span 2;
+}
+
+/* Event page */
+
+/* Medallion and Heralds */
+
+/* Indraz, Kinyobi and Hugen */
+
+@media (max-width: 760px) {
+  .kinshima-page .kp-section-title h2 { font-size: 39px; }
+  .kinshima-page .kp-action { font-size: 13px; letter-spacing: 0.08em; padding: 8px 18px; }
+  .kinshima-page .kp-order-mark { height: 180px; }
+  .kinshima-page .kp-gallery { gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kinshima-page .kp-gallery-image { min-height: 120px; }
+  .kinshima-page .kp-gallery-image:nth-child(5n + 1) { grid-row: span 1; }
+  .kinshima-page .kp-gallery-image:nth-child(7n + 3) { grid-column: span 1; }
+}
+
+/* Shared layout polish: keep the art direction, but let content determine
+   spacing and alignment instead of making every section depend on fixed widths. */
+.kinshima-page .subpage-main {
+  container-type: inline-size;
+}
+
+.kinshima-page .subpage-main > section {
+  scroll-margin-top: 110px;
+}
+
+.kinshima-page :where(.kp-project-list, .kp-team-grid, .kp-bio-list, .kp-pillar-details, .kp-clan-list) {
+  min-inline-size: 0;
+}
+
+.kinshima-page :where(.kp-project-copy, .kp-team-card, .kp-bio-row > div, .kp-clan-row > div) {
+  min-inline-size: 0;
+}
+
+.kinshima-page :where(.kp-project-copy p, .kp-bio-row p, .kp-clan-row p, .kp-section-title h2) {
+  text-wrap: pretty;
+}
+
+.kinshima-page :where(.kp-project-row, .kp-bio-row, .kp-clan-row, .kp-order-row, .kp-indraz-row) {
+  scroll-margin-block-start: 7rem;
+}
+
+.kinshima-page :where(.kp-action, .project-link) {
+  min-block-size: 44px;
+}

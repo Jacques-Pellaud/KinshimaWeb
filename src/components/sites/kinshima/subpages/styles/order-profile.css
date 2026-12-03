@@ -1,0 +1,80 @@
+
+
+
+.kinshima-page .kp-order-profile {
+  background: #fff;
+}
+
+
+.kinshima-page .kp-order-profile-hero {
+  isolation: isolate;
+}
+
+.kinshima-page .kp-order-profile-hero {
+  align-items: center;
+  background: #555;
+  color: #fff;
+  display: flex;
+  height: 660px;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+}
+
+.kinshima-page .kp-order-profile-hero::after {
+  background: #1115;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.kinshima-page .kp-order-profile-mark {
+  height: 100%;
+  inset: 0;
+  opacity: 0.55;
+  position: absolute;
+  width: 100%;
+}
+
+.kinshima-page .kp-order-profile-mark img {
+  object-fit: cover;
+}
+
+.kinshima-page .kp-order-profile-hero > div:last-child {
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.kinshima-page .kp-order-profile-hero h1 {
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: 1.08;
+}
+
+.kinshima-page .kp-order-profile-hero h2 {
+  font-size: clamp(30px, 4vw, 58px);
+  line-height: 1.1;
+  margin-top: 10px;
+}
+
+.kinshima-page .kp-order-feature {
+  height: 540px;
+}
+
+.kinshima-page .kp-order-story {
+  background: #d5d5d5;
+  margin: auto;
+  padding: 62px max(8%, calc((100% - 960px) / 2));
+}
+
+.kinshima-page .kp-order-story > p {
+  font-size: 20px;
+  line-height: 1.55;
+  margin: 0 auto 20px;
+  max-width: 960px;
+}
+
+.kinshima-page .kp-order-gallery {
+  grid-template-columns: repeat(2, 1fr);
+}

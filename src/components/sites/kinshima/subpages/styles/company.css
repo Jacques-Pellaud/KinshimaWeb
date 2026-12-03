@@ -1,0 +1,133 @@
+
+
+
+.kinshima-page .kp-company-page {
+  background: #fff;
+}
+
+.kinshima-page .kp-company-hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+
+.kinshima-page .kp-company-hero-image {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+
+.kinshima-page .kp-company-hero::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.kinshima-page .kp-company-hero {
+  height: 760px;
+}
+
+.kinshima-page .kp-company-hero > div:last-child {
+  background: linear-gradient(180deg, transparent 0%, rgb(7 28 57 / 78%) 25%, rgb(7 28 57 / 92%) 100%);
+  bottom: 0;
+  color: #fff;
+  left: 0;
+  padding: 90px 8% 30px;
+  position: absolute;
+  text-align: center;
+  width: 100%;
+  z-index: 1;
+}
+
+.kinshima-page .kp-company-hero h1 {
+  color: #fff;
+  font-size: clamp(46px, 5.4vw, 78px);
+  line-height: 1.05;
+}
+
+.kinshima-page .kp-company-hero p {
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 10px auto 0;
+  max-width: 1000px;
+}
+
+.kinshima-page .kp-company-mark {
+  height: 440px;
+  left: 50%;
+  position: absolute;
+  top: 80px;
+  transform: translateX(-50%);
+  width: 430px;
+  z-index: 1;
+}
+
+.kinshima-page .kp-company-mark img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-company-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 38px 4% 0;
+}
+
+.kinshima-page .kp-company-values h2 {
+  font-size: clamp(34px, 4vw, 57px);
+  margin-bottom: -12px;
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.kinshima-page .kp-company-value-image {
+  height: 320px;
+}
+
+.kinshima-page .kp-company-story {
+  align-items: center;
+  background: #e1edf7;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px 9%;
+  text-align: center;
+}
+
+.kinshima-page .kp-company-story > p {
+  font-size: 23px;
+  line-height: 1.5;
+  max-width: 1100px;
+}
+
+.kinshima-page .kp-company-story-image {
+  height: 380px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.kinshima-page .kp-company-story h2 {
+  font-size: 40px;
+}
+
+.kinshima-page .kp-company-gallery {
+  background: #d9e9f5;
+  padding: 52px 4%;
+}
+
+@media (max-width: 760px) {
+  .kinshima-page .kp-company-hero { height: 560px; }
+  .kinshima-page .kp-company-mark { height: 260px; top: 50px; width: 260px; }
+  .kinshima-page .kp-company-hero > div:last-child { padding: 22px 16px; }
+  .kinshima-page .kp-company-hero h1 { font-size: 41px; }
+  .kinshima-page .kp-company-hero p { font-size: 16px; }
+  .kinshima-page .kp-company-values { grid-template-columns: 1fr; padding: 22px 12px; }
+  .kinshima-page .kp-company-values h2 { font-size: 40px; margin-bottom: -9px; }
+  .kinshima-page .kp-company-value-image { height: 245px; }
+  .kinshima-page .kp-company-story { padding: 26px 18px; }
+  .kinshima-page .kp-company-story > p { font-size: 17px; }
+  .kinshima-page .kp-company-story-image { height: 260px; }
+  .kinshima-page .kp-company-story h2 { font-size: 30px; }
+}

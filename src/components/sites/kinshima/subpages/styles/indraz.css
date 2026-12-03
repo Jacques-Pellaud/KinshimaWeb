@@ -1,0 +1,108 @@
+
+
+
+.kinshima-page .kp-indraz-page {
+  background: #fff;
+}
+
+.kinshima-page .kp-indraz-hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+
+.kinshima-page .kp-indraz-hero-image {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.kinshima-page .kp-indraz-hero {
+  height: 760px;
+}
+
+.kinshima-page .kp-indraz-hero::after {
+  background: #14203045;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.kinshima-page .kp-indraz-hero > div:last-child {
+  color: #fff;
+  left: 50%;
+  position: absolute;
+  text-align: center;
+  text-shadow: 0 2px 6px #0009;
+  top: 35%;
+  transform: translateX(-50%);
+  width: 90%;
+  z-index: 1;
+}
+
+.kinshima-page .kp-indraz-hero h1 {
+  font-size: clamp(62px, 8vw, 112px);
+}
+
+.kinshima-page .kp-indraz-hero p {
+  font-size: 32px;
+}
+
+.kinshima-page .kp-indraz-story {
+  background: #eee;
+}
+
+.kinshima-page .kp-indraz-row {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 620px;
+}
+
+.kinshima-page .kp-indraz-row.reverse .kp-indraz-image {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.kinshima-page .kp-indraz-row.reverse > div {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.kinshima-page .kp-indraz-image {
+  height: 100%;
+  min-height: 620px;
+}
+
+.kinshima-page .kp-indraz-row > div {
+  padding: 48px 10%;
+}
+
+.kinshima-page .kp-indraz-row h2 {
+  font-size: 42px;
+  line-height: 1.1;
+}
+
+.kinshima-page .kp-indraz-row p {
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.kinshima-page .kp-indraz-gallery {
+  background: #e5e5e5;
+  padding: 50px 4%;
+}
+
+@media (max-width: 760px) {
+  .kinshima-page .kp-indraz-hero { height: 500px; }
+  .kinshima-page .kp-indraz-hero h1 { font-size: 54px; }
+  .kinshima-page .kp-indraz-hero p { font-size: 22px; }
+  .kinshima-page .kp-indraz-row,
+  .kinshima-page .kp-indraz-row.reverse { display: flex; flex-direction: column; min-height: 0; }
+  .kinshima-page .kp-indraz-row.reverse .kp-indraz-image { order: 0; }
+  .kinshima-page .kp-indraz-row.reverse > div { order: 1; }
+  .kinshima-page .kp-indraz-image { min-height: 280px; width: 100%; }
+  .kinshima-page .kp-indraz-row > div { padding: 24px 20px; }
+  .kinshima-page .kp-indraz-row h2 { font-size: 32px; }
+  .kinshima-page .kp-indraz-row p { font-size: 16px; }
+}

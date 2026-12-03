@@ -1,0 +1,189 @@
+
+
+
+.kinshima-page .kp-heralds-page {
+  background: #fff;
+}
+
+.kinshima-page .kp-heralds-hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+
+.kinshima-page .kp-heralds-hero-image {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+
+.kinshima-page .kp-heralds-hero::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.kinshima-page .kp-herald-elders {
+  background: #d8d8d8;
+  padding: 45px 4%;
+  text-align: center;
+}
+
+.kinshima-page .kp-herald-elders > div {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: auto;
+  max-width: 1360px;
+}
+
+.kinshima-page .kp-herald-elders article {
+  padding-bottom: 13px;
+  text-align: center;
+}
+
+.kinshima-page .kp-herald-elders h3 {
+  font-size: 22px;
+  line-height: 1.05;
+  margin-top: 8px;
+}
+
+.kinshima-page .kp-herald-elders p,
+.kinshima-page .kp-herald-elders small {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.kinshima-page .kp-herald-elders > p {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 30px auto 0;
+  max-width: 850px;
+}
+
+.kinshima-page .kp-heralds-hero {
+  align-items: center;
+  color: #fff;
+  display: flex;
+  height: 860px;
+  justify-content: center;
+  padding: 8%;
+  text-align: center;
+}
+
+.kinshima-page .kp-heralds-hero > div:last-child {
+  max-width: 1000px;
+  position: relative;
+  text-shadow: 0 2px 5px #0008;
+  z-index: 1;
+}
+
+.kinshima-page .kp-heralds-hero h1 {
+  font-size: clamp(54px, 6vw, 84px);
+  line-height: 1.05;
+}
+
+.kinshima-page .kp-heralds-hero p {
+  font-size: 24px;
+  line-height: 1.45;
+  margin-top: 20px;
+}
+
+.kinshima-page .kp-heralds-mark {
+  height: 540px;
+  left: 50%;
+  opacity: 0.65;
+  position: absolute;
+  top: 110px;
+  transform: translateX(-50%);
+  width: 410px;
+  z-index: 1;
+}
+
+.kinshima-page .kp-heralds-mark img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-herald-leaders {
+  display: grid;
+  gap: 30px;
+  padding: 50px 5%;
+}
+
+.kinshima-page .kp-herald-leaders article {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  margin: auto;
+  max-width: 1160px;
+  min-height: 430px;
+  width: 100%;
+}
+
+.kinshima-page .kp-herald-leader-photo {
+  height: 100%;
+  min-height: 430px;
+}
+
+.kinshima-page .kp-herald-leaders article > div {
+  padding: 30px 8%;
+}
+
+.kinshima-page .kp-herald-leaders h2 {
+  font-size: 38px;
+}
+
+.kinshima-page .kp-herald-leaders article > div > p:last-child {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.kinshima-page .kp-heralds-cta {
+  align-items: center;
+  background: #d5e6f3;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr 1fr;
+  padding: 50px 8%;
+}
+
+.kinshima-page .kp-heralds-guild {
+  height: 350px;
+}
+
+.kinshima-page .kp-heralds-guild img {
+  object-fit: contain;
+}
+
+.kinshima-page .kp-heralds-cta > div:last-child {
+  background: #fff;
+  padding: 34px;
+  text-align: center;
+}
+
+.kinshima-page .kp-heralds-cta h2 {
+  font-size: 38px;
+}
+
+.kinshima-page .kp-heralds-cta p {
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+@media (max-width: 760px) {
+  
+  .kinshima-page .kp-herald-elders > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kinshima-page .kp-heralds-hero { height: 660px; padding: 20px; }
+  .kinshima-page .kp-heralds-hero h1 { font-size: 43px; }
+  .kinshima-page .kp-heralds-hero p { font-size: 17px; }
+  .kinshima-page .kp-heralds-mark { height: 340px; top: 70px; width: 280px; }
+  .kinshima-page .kp-herald-leaders { gap: 18px; padding: 24px 15px; }
+  .kinshima-page .kp-herald-leaders article { display: flex; flex-direction: column; min-height: 0; }
+  .kinshima-page .kp-herald-leader-photo { min-height: 270px; width: 100%; }
+  .kinshima-page .kp-herald-leaders article > div { padding: 20px; }
+  .kinshima-page .kp-herald-leaders h2 { font-size: 31px; }
+  .kinshima-page .kp-heralds-cta { display: flex; flex-direction: column; padding: 24px 16px; }
+  .kinshima-page .kp-heralds-guild { height: 230px; width: 100%; }
+}

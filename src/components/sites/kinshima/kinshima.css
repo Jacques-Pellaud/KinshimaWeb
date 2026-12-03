@@ -2440,3 +2440,220 @@
     min-height: 46px;
   }
 }
+
+/* Home page fixed-background & window ("effet fenêtre") layers */
+.kinshima-home {
+  isolation: isolate;
+  position: relative;
+}
+
+/* Fixed global backdrop via pseudo-element so it stays smooth on mobile & iOS/Safari
+   without the background-attachment: fixed zoom bug, with a soft paper veil for contrast. */
+.kinshima-home::before {
+  background-color: var(--kinshima-paper);
+  background-image:
+    linear-gradient(rgb(251 250 247 / 80%), rgb(251 250 247 / 80%)),
+    var(--kinshima-bg-site, url("/sites/kinshima/site-background.jpg"));
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  content: "";
+  height: 100lvh;
+  inset: 0 0 auto;
+  pointer-events: none;
+  position: fixed;
+  z-index: 0;
+}
+
+.kinshima-home > :where(main, .site-footer) {
+  position: relative;
+  z-index: 1;
+}
+
+/* content-visibility: auto applies paint containment, which breaks fixed backgrounds inside sections. */
+.kinshima-home :where(.league-story, .indraz-story, .company-story, .projects-footer) {
+  contain-intrinsic-size: auto;
+  content-visibility: visible;
+}
+
+/* Let open section gaps and the projects footer reveal the fixed global crest backdrop. */
+.kinshima-home :where(
+  .introduction,
+  .project-carousel,
+  .odyssey,
+  .adventure-cards,
+  .league-story,
+  .indraz-story,
+  .company-story,
+  .projects-footer
+) {
+  background: transparent;
+}
+
+.kinshima-home .project-carousel::after {
+  height: min(308px, 100%);
+  inset: 0 0 auto;
+}
+
+/* Complete .hero::after and reinforce banner overlays for crisp text and logo legibility. */
+.kinshima-home .hero::after {
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.kinshima-home .odyssey-image::after {
+  background: linear-gradient(180deg, rgb(8 28 44 / 10%) 0%, rgb(8 28 44 / 52%) 100%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.kinshima-home .league-banner::after {
+  background: linear-gradient(180deg, rgb(8 28 44 / 16%) 0%, rgb(8 28 44 / 68%) 100%);
+  height: 100%;
+  inset: 0;
+}
+
+.kinshima-home .company-banner::after {
+  background: linear-gradient(180deg, rgb(8 28 44 / 22%) 0%, rgb(8 28 44 / 68%) 100%);
+  height: 100%;
+  inset: 0;
+}
+
+.kinshima-home .indraz-prologue::before {
+  background-color: #161d2e;
+  background-image: var(--kinshima-bg-indraz, url("/sites/kinshima/indraz-prologue.png"));
+  background-position: 62% center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  content: "";
+  height: 300px;
+  inset: 0 0 auto;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.kinshima-home .indraz-prologue::after {
+  background: linear-gradient(180deg, rgb(8 28 44 / 12%) 0%, rgb(8 28 44 / 54%) 100%);
+  content: "";
+  height: 300px;
+  inset: 0 0 auto;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+/* Base display-banner background setup (mobile/touch fallback: background-attachment: scroll). */
+.kinshima-home .hero,
+.kinshima-home .odyssey-image,
+.kinshima-home .league-banner,
+.kinshima-home .company-banner {
+  background-attachment: scroll;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.kinshima-home .hero {
+  background-color: #1c1030;
+  background-image: var(--kinshima-bg-hero, url("/sites/kinshima/hero-wallpaper.jpg"));
+}
+
+.kinshima-home .odyssey-image {
+  background-color: #203142;
+  background-image: var(--kinshima-bg-dojo, url("/sites/kinshima/dojo-banner.jpg"));
+  background-position: center 40%;
+}
+
+.kinshima-home .league-banner {
+  background-color: #203142;
+  background-image: var(--kinshima-bg-league, url("/sites/kinshima/league-action.jpg"));
+}
+
+.kinshima-home .company-banner {
+  background-color: #26313d;
+  background-image: var(--kinshima-bg-company, url("/sites/kinshima/company-banner.jpg"));
+  background-position: center 48%;
+}
+
+/* Desktop fine-pointer experience: enable true fixed "window" backgrounds on display banners. */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kinshima-home .hero,
+  .kinshima-home .odyssey-image,
+  .kinshima-home .league-banner,
+  .kinshima-home .indraz-prologue::before,
+  .kinshima-home .company-banner {
+    background-attachment: fixed;
+  }
+
+  .kinshima-page.kinshima-home :is(
+    .hero-image,
+    .odyssey-image img,
+    .league-banner > img:first-child,
+    .indraz-prologue > img:first-child,
+    .company-banner > img:first-child
+  ) {
+    animation: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Mobile, touch devices, and iOS/Safari fallback: prevent fixed-attachment zoom & scroll stutter. */
+@media (max-width: 760px), (hover: none), (pointer: coarse) {
+  .kinshima-home :where(
+    .hero,
+    .odyssey-image,
+    .league-banner,
+    .indraz-prologue::before,
+    .company-banner
+  ) {
+    background-attachment: scroll;
+  }
+
+  .kinshima-home .indraz-prologue::before,
+  .kinshima-home .indraz-prologue::after {
+    height: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinshima-home::before {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+  }
+
+  .kinshima-home :where(
+    .hero,
+    .odyssey-image,
+    .league-banner,
+    .indraz-prologue::before,
+    .company-banner
+  ) {
+    background-attachment: scroll;
+  }
+}
+
+@media (forced-colors: active) {
+  .kinshima-home::before {
+    background-color: Canvas;
+    background-image: none;
+  }
+
+  .kinshima-home :where(
+    .hero::after,
+    .odyssey-image::after,
+    .league-banner::after,
+    .indraz-prologue::after,
+    .company-banner::after
+  ) {
+    display: none;
+  }
+}

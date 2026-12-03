@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { KinshimaImage } from "./KinshimaImage";
 import pageImageManifest from "./page-image-manifest.json";
 import { KinshimaLink } from "./KinshimaChrome";
@@ -23,18 +23,24 @@ function Picture({
   className,
   priority = false,
   decorative = false,
+  display = false,
 }: {
   route: string;
   index: number;
   className: string;
   priority?: boolean;
   decorative?: boolean;
+  display?: boolean;
 }) {
   const image = imageSet(route)[index];
+  const hasDisplayTreatment = display && route === "/la-ligue-kinshima";
   if (!image) return null;
 
   return (
-    <div className={`kp-picture ${className}`}>
+    <div
+      className={`kp-picture ${className}${hasDisplayTreatment ? " kp-display-background" : ""}`}
+      style={hasDisplayTreatment ? { "--kp-display-image": `url("${assetUrl(image.src)}")` } as CSSProperties : undefined}
+    >
       <KinshimaImage
         alt={decorative ? "" : image.alt}
         fill
@@ -371,15 +377,15 @@ function LeagueLanding({ route }: { route: string }) {
   ];
   return (
     <div className="kp-league-page">
-      <section className="kp-league-hero"><Picture route={route} index={4} className="kp-league-hero-photo" priority /><Picture route={route} index={5} className="kp-league-wordmark" decorative /><p>« À Kinshima, vous ne vivez pas seulement une aventure : vous écrivez votre légende. »</p></section>
+      <section className="kp-league-hero"><Picture route={route} index={4} className="kp-league-hero-photo" priority display /><Picture route={route} index={5} className="kp-league-wordmark" decorative /><p>« À Kinshima, vous ne vivez pas seulement une aventure : vous écrivez votre légende. »</p></section>
       <section ref={joinRef} className="kp-league-join"><Picture route={route} index={6} className="kp-league-join-photo" decorative /><Action href="/la-ligue-kinshima/liguekinshima2026">Rejoindre l’aventure</Action></section>
-      <section className="kp-league-intro"><Picture route={route} index={7} className="kp-league-intro-photo" decorative /><div><h1>Bienvenue à</h1><Picture route={route} index={8} className="kp-league-intro-wordmark" decorative /><p>Rejoignez la Ligue Kinshima : un camp où arts martiaux, camaraderie et quêtes épiques s’unissent pour forger des héros et écrire l’histoire d’Indraz.</p><p>Des cours d&apos;arts martiaux exigeants, des histoires de qualité dont vous décidez l&apos;issue et des dizaines d&apos;amitiés à tisser : voici ce qui vous attend en devenant un héros de la Ligue !</p><Action href="#fondations">Devenir un héros</Action></div></section>
+      <section className="kp-league-intro"><Picture route={route} index={7} className="kp-league-intro-photo" decorative display /><div><h1>Bienvenue à</h1><Picture route={route} index={8} className="kp-league-intro-wordmark" decorative /><p>Rejoignez la Ligue Kinshima : un camp où arts martiaux, camaraderie et quêtes épiques s’unissent pour forger des héros et écrire l’histoire d’Indraz.</p><p>Des cours d&apos;arts martiaux exigeants, des histoires de qualité dont vous décidez l&apos;issue et des dizaines d&apos;amitiés à tisser : voici ce qui vous attend en devenant un héros de la Ligue !</p><Action href="#fondations">Devenir un héros</Action></div></section>
       <AmnCarousel />
-      <Picture route={route} index={10} className="kp-league-transition-banner kp-league-transition-banner-wide" decorative />
+      <Picture route={route} index={10} className="kp-league-transition-banner kp-league-transition-banner-wide" decorative display />
       <section className="kp-foundations" id="fondations"><SectionTitle eyebrow="Les Fondations de la Ligue">Les cinq Clans</SectionTitle><p>Chaque clan unit les participants de la Ligue dans une même Voie martiale qui leur correspond.</p><div className="kp-foundation-cards">{[["Les cinq Clans", "Chaque clan unit les participants de la Ligue dans une même Voie martiale qui leur correspond.", "/la-ligue-kinshima/les-clans", 11], ["L'univers", "Les guerriers légendaires devenus gardiens du fonctionnement de la Ligue.", "/la-ligue-kinshima/les-hérauts", 16], ["Les trois Ordres", "Face aux ennemis de la Ligue, les Ordres conduisent les guerriers Kinshima à la victoire.", "/la-ligue-kinshima/les-ordres", 17]].map(([title, body, href, image]) => <article key={String(title)}><Picture route={route} index={Number(image)} className="kp-foundation-mark" decorative /><h3>{title}</h3><p>{body}</p><Action href={String(href)}>{title === "L'univers" ? "Rencontre les Hérauts" : title === "Les trois Ordres" ? "Découvre les ordres" : "Choisis ton clan"}</Action></article>)}</div></section>
-      <Picture route={route} index={20} className="kp-full-banner" decorative />
+      <Picture route={route} index={20} className="kp-full-banner" decorative display />
       <section className="kp-heroes-clans"><SectionTitle>Rejoins les héros de la Ligue et leur clan</SectionTitle><div className="kp-featured-clans">{featured.map((hero) => <article key={hero.clan}><Picture route={route} index={hero.crest} className="kp-featured-crest" decorative /><Picture route={route} index={hero.personImage} className="kp-featured-person" /><div><h3>{hero.name}</h3><p>{hero.title}</p><KinshimaLink className="kp-featured-clan-link" href={`/la-ligue-kinshima/les-clans/${hero.clan.toLowerCase()}`}>{hero.clan}</KinshimaLink></div></article>)}</div><Action href="/la-ligue-kinshima/les-clans">Découvre et choisis ton clan !</Action></section>
-      <section className="kp-order-cards"><Picture route={route} index={32} className="kp-order-banner" decorative /><SectionTitle>Les trois Ordres</SectionTitle><div>{orders.map((order) => <article key={order.title}><Picture route={route} index={order.image} className="kp-order-mark" decorative /><h3>{order.title}</h3><p>{order.body}</p><KinshimaLink href={order.href}>En savoir plus</KinshimaLink></article>)}</div><Action href="/la-ligue-kinshima/les-ordres">Découvre les Ordres de la Ligue</Action></section>
+      <section className="kp-order-cards"><Picture route={route} index={32} className="kp-order-banner" decorative display /><SectionTitle>Les trois Ordres</SectionTitle><div>{orders.map((order) => <article key={order.title}><Picture route={route} index={order.image} className="kp-order-mark" decorative /><h3>{order.title}</h3><p>{order.body}</p><KinshimaLink href={order.href}>En savoir plus</KinshimaLink></article>)}</div><Action href="/la-ligue-kinshima/les-ordres">Découvre les Ordres de la Ligue</Action></section>
       <section className="kp-herald-cta"><Picture route={route} index={36} className="kp-herald-mark" decorative /><Action href="/la-ligue-kinshima/les-hérauts">Rencontre les Hérauts de la Ligue</Action></section>
     </div>
   );
@@ -391,12 +397,12 @@ function OrdersLanding({ route }: { route: string }) {
     { name: "L'ordre des Seidrir", body: "Tactique, soins et renseignements, la sagesse des Seidrirs guide les clans et la Ligue vers la victoire. Sous l'autorité du Sage des Méduses, ils conseillent le commandant et les chefs de clan en temps de crise.", image: 8, href: "/la-ligue-kinshima/les-ordres/seidrir" },
     { name: "L’ordre des Walfae", body: "Gardiennes du cœur de Kinshima, les guerrières Walfaës sont les lames secrètes du Commandant. Forces spéciales de la Ligue, elles agissent pour garantir la sécurité des secrets de Kinshima.", image: 9, href: "/la-ligue-kinshima/les-ordres/walfae" },
   ];
-  return <div className="kp-orders-page"><section className="kp-orders-hero"><Picture route={route} index={4} className="kp-orders-hero-photo" priority /><Picture route={route} index={5} className="kp-orders-hero-mark" decorative /><div><h1>Les 3 Ordres</h1><p>Pour la première fois depuis des siècles d&apos;existence, la Ligue Kinshima est attaquée. Le commandant Aestir a décidé de reformer les ordres anciens, jusqu&apos;alors disparus, qui servaient autrefois les Éclats Majeurs et les Alfènes.</p><p>Les trois ordres ont pour mission de protéger la Ligue Kinshima et le sanctuaire des Alfènes et sont composés des guerriers au médaillon, l&apos;élite de Kinshima, issus de tous les clans.</p><p>Chaque ordre reçoit des missions spécifiques à ses compétences, de la protection rapprochée du commandant à la planification tactique des combats et la défense des portes du sanctuaire.</p></div></section><Picture route={route} index={6} className="kp-full-banner" decorative /><section className="kp-order-list">{orders.map((order, index) => <article className={`kp-order-row order-${index}${index % 2 ? " reverse" : ""}`} key={order.name}><KinshimaLink href={order.href}><Picture route={route} index={order.image} className="kp-order-mark" decorative /></KinshimaLink><div><KinshimaLink href={order.href}><h2>{order.name}</h2></KinshimaLink><p>{order.body}</p><Action href={order.href}>Découvrir l&apos;ordre</Action></div></article>)}</section></div>;
+  return <div className="kp-orders-page"><section className="kp-orders-hero"><Picture route={route} index={4} className="kp-orders-hero-photo" priority display /><Picture route={route} index={5} className="kp-orders-hero-mark" decorative /><div><h1>Les 3 Ordres</h1><p>Pour la première fois depuis des siècles d&apos;existence, la Ligue Kinshima est attaquée. Le commandant Aestir a décidé de reformer les ordres anciens, jusqu&apos;alors disparus, qui servaient autrefois les Éclats Majeurs et les Alfènes.</p><p>Les trois ordres ont pour mission de protéger la Ligue Kinshima et le sanctuaire des Alfènes et sont composés des guerriers au médaillon, l&apos;élite de Kinshima, issus de tous les clans.</p><p>Chaque ordre reçoit des missions spécifiques à ses compétences, de la protection rapprochée du commandant à la planification tactique des combats et la défense des portes du sanctuaire.</p></div></section><Picture route={route} index={6} className="kp-full-banner" decorative display /><section className="kp-order-list">{orders.map((order, index) => <article className={`kp-order-row order-${index}${index % 2 ? " reverse" : ""}`} key={order.name}><KinshimaLink href={order.href}><Picture route={route} index={order.image} className="kp-order-mark" decorative /></KinshimaLink><div><KinshimaLink href={order.href}><h2>{order.name}</h2></KinshimaLink><p>{order.body}</p><Action href={order.href}>Découvrir l&apos;ordre</Action></div></article>)}</section></div>;
 }
 
 function OrderProfile({ route, page }: { route: string; page: OrderPage }) {
   const gallery = imageSet(route).map((image, index) => ({ image, index })).filter(({ image, index }) => index >= 6 && image.width > 500 && image.height > 250).map(({ index }) => index);
-  return <div className="kp-order-profile"><section className="kp-order-profile-hero"><Picture route={route} index={4} className="kp-order-profile-mark" decorative priority /><div><h1>{page.title}</h1><h2>{page.subtitle}</h2></div></section><Picture route={route} index={5} className="kp-order-feature" decorative /><section className="kp-order-story"><SectionTitle>À propos de l&apos;ordre</SectionTitle>{page.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section><Gallery route={route} indices={gallery} className="kp-order-gallery" /></div>;
+  return <div className="kp-order-profile"><section className="kp-order-profile-hero"><Picture route={route} index={4} className="kp-order-profile-mark" decorative priority display /><div><h1>{page.title}</h1><h2>{page.subtitle}</h2></div></section><Picture route={route} index={5} className="kp-order-feature" decorative display /><section className="kp-order-story"><SectionTitle>À propos de l&apos;ordre</SectionTitle>{page.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section><Gallery route={route} indices={gallery} className="kp-order-gallery" /></div>;
 }
 
 function League2026({ route }: { route: string }) {
@@ -406,7 +412,7 @@ function League2026({ route }: { route: string }) {
     ["Les Nations Martiales s'unissent", "Face à l'inconnu, les Nations Martiales ont fait le choix de s'unir. Trois guildes ont été choisies pour mener la première expédition vers ce nouveau monde. Leurs maîtres viendront sur Kinshima cette année, à la recherche de disciples assez courageux pour écrire les premières pages de cette nouvelle histoire.", 10, "/la-ligue-kinshima/les-clans"],
     ["Des décisions lourdes de conséquences", "Cette année, il ne suffira pas d'être fort sur le tatami. Les clans devront aussi prouver leur valeur dans l'ombre des intrigues et la conquête de l'inconnu. Les Éclats n'attendent pas. Le Nouvel Horizon est ouvert : à toi de décider quelle place tu y prendras.", 13, "/la-ligue-kinshima/guerriers-au-médaillon"],
   ] as const;
-  return <div className="kp-2026-page"><section className="kp-2026-hero"><Picture route={route} index={4} className="kp-2026-hero-image" priority /><div><h1>Ligue Kinshima 2026</h1><p>Le Nouvel Horizon</p></div></section><section className="kp-2026-date"><p>13 – 16 août</p><h2>Savièse</h2><Action href="https://www.kinshima.com/la-ligue-kinshima/liguekinshima2026">Découvre la Ligue</Action></section><section className="kp-2026-prologue"><Picture route={route} index={5} className="kp-2026-prologue-image" decorative /><div><p>Les grandes batailles se sont tues. Kinshima respire à nouveau alors que les clans s’apprêtent à revenir à la Ligue.</p><p>Mais ce calme ne sera que de courte durée car à l&apos;horizon, quelque chose a changé.</p></div></section><div className="kp-2026-stories">{storyRows.map(([title, body, image, href], index) => <article className={`kp-2026-story${index % 2 ? " reverse" : ""}`} key={title}><Picture route={route} index={image} className="kp-2026-story-image" /><div><h2>{title}</h2><p>{body}</p>{index === 0 ? <Action href={href}>Découvre les clans</Action> : null}</div></article>)}</div><section className="kp-2026-choices"><SectionTitle>Découvre les Clans :</SectionTitle><Picture route={route} index={15} className="kp-2026-carousel-image" /><Action href="/la-ligue-kinshima/les-clans">Découvre et choisis ton clan !</Action></section><section className="kp-2026-foundations"><SectionTitle>Les Fondations de la Ligue</SectionTitle><p>Les cinq clans, les Hérauts et les trois Ordres donnent vie à la Ligue.</p><div>{[["Les cinq Clans", "/la-ligue-kinshima/les-clans", 17], ["Les Hérauts", "/la-ligue-kinshima/les-hérauts", 22], ["Les trois Ordres", "/la-ligue-kinshima/les-ordres", 23]].map(([title, href, image]) => <article key={String(title)}><Picture route={route} index={Number(image)} className="kp-foundation-mark" decorative /><h3>{title}</h3><KinshimaLink href={String(href)}>En savoir plus</KinshimaLink></article>)}</div></section><section className="kp-2026-projects"><SectionTitle>Les Projets Kinshima</SectionTitle><div>{[["Indraz", 43, "/indraz"], ["La Ligue Kinshima", 44, "/la-ligue-kinshima"], ["La Compagnie Kinyobi", 45, "/la-compagnie-kinyobi"]].map(([title, image, href]) => <KinshimaLink key={String(title)} href={String(href)}><Picture route={route} index={Number(image)} className="kp-project-logo" decorative /><span>{title}</span></KinshimaLink>)}</div></section></div>;
+  return <div className="kp-2026-page"><section className="kp-2026-hero"><Picture route={route} index={4} className="kp-2026-hero-image" priority display /><div><h1>Ligue Kinshima 2026</h1><p>Le Nouvel Horizon</p></div></section><section className="kp-2026-date"><p>13 – 16 août</p><h2>Savièse</h2><Action href="https://www.kinshima.com/la-ligue-kinshima/liguekinshima2026">Découvre la Ligue</Action></section><section className="kp-2026-prologue"><Picture route={route} index={5} className="kp-2026-prologue-image" decorative display /><div><p>Les grandes batailles se sont tues. Kinshima respire à nouveau alors que les clans s’apprêtent à revenir à la Ligue.</p><p>Mais ce calme ne sera que de courte durée car à l&apos;horizon, quelque chose a changé.</p></div></section><div className="kp-2026-stories">{storyRows.map(([title, body, image, href], index) => <article className={`kp-2026-story${index % 2 ? " reverse" : ""}`} key={title}><Picture route={route} index={image} className="kp-2026-story-image" /><div><h2>{title}</h2><p>{body}</p>{index === 0 ? <Action href={href}>Découvre les clans</Action> : null}</div></article>)}</div><section className="kp-2026-choices"><SectionTitle>Découvre les Clans :</SectionTitle><Picture route={route} index={15} className="kp-2026-carousel-image" /><Action href="/la-ligue-kinshima/les-clans">Découvre et choisis ton clan !</Action></section><section className="kp-2026-foundations"><SectionTitle>Les Fondations de la Ligue</SectionTitle><p>Les cinq clans, les Hérauts et les trois Ordres donnent vie à la Ligue.</p><div>{[["Les cinq Clans", "/la-ligue-kinshima/les-clans", 17], ["Les Hérauts", "/la-ligue-kinshima/les-hérauts", 22], ["Les trois Ordres", "/la-ligue-kinshima/les-ordres", 23]].map(([title, href, image]) => <article key={String(title)}><Picture route={route} index={Number(image)} className="kp-foundation-mark" decorative /><h3>{title}</h3><KinshimaLink href={String(href)}>En savoir plus</KinshimaLink></article>)}</div></section><section className="kp-2026-projects"><SectionTitle>Les Projets Kinshima</SectionTitle><div>{[["Indraz", 43, "/indraz"], ["La Ligue Kinshima", 44, "/la-ligue-kinshima"], ["La Compagnie Kinyobi", 45, "/la-compagnie-kinyobi"]].map(([title, image, href]) => <KinshimaLink key={String(title)} href={String(href)}><Picture route={route} index={Number(image)} className="kp-project-logo" decorative /><span>{title}</span></KinshimaLink>)}</div></section></div>;
 }
 
 function MedallionPage({ route }: { route: string }) {
@@ -454,6 +460,63 @@ function HugenPage({ route }: { route: string }) {
 }
 
 export function KinshimaSubpage({ route }: { route: string }) {
+  useEffect(() => {
+    if (route !== "/la-ligue-kinshima") return;
+
+    const canUseParallax = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
+    if (!canUseParallax) return;
+
+    const displays = [...document.querySelectorAll<HTMLElement>(".kp-display-background")];
+    const activeDisplays = new Set<HTMLElement>();
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const viewportHeight = window.innerHeight;
+      activeDisplays.forEach((display) => {
+        const image = display.querySelector<HTMLImageElement>("img");
+        if (!image) return;
+
+        const rect = display.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (viewportHeight - rect.top) / (viewportHeight + rect.height)));
+        const offset = (0.5 - progress) * rect.height * 0.2;
+        display.style.setProperty("--kp-parallax-y", `${offset.toFixed(1)}px`);
+      });
+    };
+
+    const requestUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const display = entry.target as HTMLElement;
+        if (entry.isIntersecting) activeDisplays.add(display);
+        else activeDisplays.delete(display);
+      });
+      requestUpdate();
+    }, { rootMargin: "20% 0px" });
+
+    displays.forEach((display) => {
+      display.classList.add("is-parallax-fallback");
+      observer.observe(display);
+    });
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    requestUpdate();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+      displays.forEach((display) => {
+        display.classList.remove("is-parallax-fallback");
+        display.style.removeProperty("--kp-parallax-y");
+      });
+    };
+  }, [route]);
+
   if (clanPages[route]) return <ClanProfile route={route} page={clanPages[route]} />;
   if (orderPages[route]) return <OrderProfile route={route} page={orderPages[route]} />;
 

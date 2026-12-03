@@ -13,6 +13,51 @@
   object-fit: cover;
 }
 
+/* Shared display-image treatment for wide heroes and intentional separators.
+   The image is a real moving layer, rather than only a fixed background. */
+.kinshima-page .kp-display-background {
+  background-attachment: scroll;
+  background-color: #203142;
+  background-image: var(--kp-display-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kinshima-page .kp-display-background > img {
+    /* The global image reveal also targets .kp-picture. Cancel it here so
+       the inline transform below always remains the active parallax layer. */
+    animation: none !important;
+    transition: none;
+    will-change: transform;
+  }
+
+  /* This class is added only on the League page. It makes the amount of
+     travel explicit instead of relying on a browser's timeline support. */
+  .kinshima-page .kp-display-background.is-parallax-fallback > img {
+    transform: translate3d(0, var(--kp-parallax-y, 0px), 0) scale(1.24);
+  }
+}
+
+@media (max-width: 760px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .kinshima-page .kp-display-background {
+    background-attachment: scroll;
+  }
+
+  .kinshima-page .kp-display-background > img {
+    transform: none;
+    will-change: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .kinshima-page .kp-display-background {
+    background-color: Canvas;
+    background-image: none;
+  }
+}
+
 .kinshima-page .kp-section-title {
   margin: 0 auto 30px;
   max-width: 980px;

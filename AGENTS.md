@@ -80,30 +80,7 @@ Les Doyens et les Guerriers au Médaillon utilisent ces cinq familles :
 
 Appliquer les couleurs par ordre éditorial et conserver le mapping lors du passage des sections sur une autre page.
 
-## Sections particulières
 
-### Guerriers au Médaillon
-
-* Les cartes Guerriers sont réparties verticalement par famille de couleur en cinq colonnes sur les grands écrans.
-* Chaque nom est affiché sur sa propre ligne au-dessus du nom de guerrier.
-* Les coins supérieurs des cartes sont arrondis; les coins inférieurs restent droits.
-* Les images sont alignées avec les cartes par des ratios cohérents.
-* Les trois Maîtres utilisent trois cartes bleues sombres, centrées et arrondies.
-* Les noms et descriptions des Maîtres sont blancs sur fond bleu.
-* Les Doyens utilisent exactement les cinq cartes de couleurs ci-dessus.
-* La section des Doyens doit rester identique sur les pages des Médaillons et des Hérauts.
-
-### Introduction des Médaillons
-
-* Les cartes d’introduction utilisent trois articles alignés sur fond bleu dégradé.
-* Les cartes illustrées ont leurs propres images fixes.
-* Les nouvelles images des Maîtres ne doivent pas remplacer les images du bloc d’introduction.
-* Sur mobile, les trois cartes s’empilent.
-
-### Hérauts
-
-* Réutiliser les composants de cartes, grilles, couleurs, arrondis et typographie des sections des Doyens des Médaillons.
-* Conserver les images et rôles propres aux Hérauts.
 
 ## Images
 

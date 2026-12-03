@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { assetUrl } from "@/lib/paths";
 import { ContactDialog, KinshimaFooter, KinshimaLink, KinshimaNavigation } from "./KinshimaChrome";
 import { KinshimaImage } from "./KinshimaImage";
 
@@ -118,11 +119,19 @@ function ProjectCarousel() {
   );
 }
 
+const homeBackgroundVars = {
+  "--kinshima-bg-hero": `url("${assetUrl("/sites/kinshima/hero-wallpaper.jpg")}")`,
+  "--kinshima-bg-dojo": `url("${assetUrl("/sites/kinshima/dojo-banner.jpg")}")`,
+  "--kinshima-bg-league": `url("${assetUrl("/sites/kinshima/league-action.jpg")}")`,
+  "--kinshima-bg-indraz": `url("${assetUrl("/sites/kinshima/indraz-prologue.png")}")`,
+  "--kinshima-bg-company": `url("${assetUrl("/sites/kinshima/company-banner.jpg")}")`,
+} as CSSProperties;
+
 export default function KinshimaHome() {
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
-    <div className="kinshima-page">
+    <div className="kinshima-page kinshima-home" style={homeBackgroundVars}>
       <a className="skip-link" href="#main-content">Aller au contenu principal</a>
       <KinshimaNavigation onContactClick={() => setIsContactOpen(true)} />
 

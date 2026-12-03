@@ -13,6 +13,48 @@
   object-fit: cover;
 }
 
+/* Shared fixed-window treatment for wide heroes and intentional separators. */
+.kinshima-page .kp-display-background {
+  background-attachment: scroll;
+  background-color: #203142;
+  background-image: var(--kp-display-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kinshima-page .kp-display-background {
+    background-attachment: fixed;
+  }
+
+  .kinshima-page .kp-display-background > img {
+    /* Keep the fallback image accessible while revealing the fixed background. */
+    animation: none !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 760px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .kinshima-page .kp-display-background {
+    background-attachment: scroll;
+  }
+
+  .kinshima-page .kp-display-background > img {
+    transform: none;
+    will-change: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .kinshima-page .kp-display-background {
+    background-color: Canvas;
+    background-image: none;
+  }
+}
+
 .kinshima-page .kp-section-title {
   margin: 0 auto 30px;
   max-width: 980px;
@@ -89,6 +131,10 @@
 
 .kinshima-page .kp-projects-hero-image img {
   object-position: center 45%;
+}
+
+.kinshima-page .kp-display-background.kp-projects-hero-image {
+  background-position: center 45%;
 }
 
 .kinshima-page .kp-project-hero-logos {
@@ -2689,6 +2735,44 @@
   }
 }
 
+.kinshima-page .kp-herald-elders {
+  background: #d8d8d8;
+  padding: 45px 4%;
+  text-align: center;
+}
+
+.kinshima-page .kp-herald-elders > div {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: auto;
+  max-width: 1360px;
+}
+
+.kinshima-page .kp-herald-elders article {
+  padding-bottom: 13px;
+  text-align: center;
+}
+
+.kinshima-page .kp-herald-elders h3 {
+  font-size: 22px;
+  line-height: 1.05;
+  margin-top: 8px;
+}
+
+.kinshima-page .kp-herald-elders p,
+.kinshima-page .kp-herald-elders small {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.kinshima-page .kp-herald-elders > p {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 30px auto 0;
+  max-width: 850px;
+}
+
 .kinshima-page .kp-medallion-warriors {
   background:
     radial-gradient(circle at 50% 0, #ffffffb8, transparent 34rem),
@@ -3379,7 +3463,8 @@
   }
   .kinshima-page .kp-medallion-intro p { font-size: 16px; padding: 18px; }
   .kinshima-page .kp-medallion-group > div:last-child,
-  .kinshima-page .kp-elders > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kinshima-page .kp-elders > div,
+  .kinshima-page .kp-herald-elders > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kinshima-page .kp-medallion-warriors > div:last-child {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-flow: row;
